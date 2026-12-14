@@ -1299,8 +1299,7 @@ class Component extends DCLogic {
       this.later(2400, () => this.setState({ introPhase: 1 }));
       this.later(3300, () => this.setState({ introPhase: 2 }));
       this.later(7600, () => {
-        const s = this.state.store;
-        if (s.firstRun) this.speak('أهلًا وسهلًا في صوت باي. عندك حساب، ولا نعمل حساب جديد؟'); else this.loginEntry();
+        this.speak('أهلًا وسهلًا في صوت باي. عندك حساب، ولا نعمل حساب جديد؟');
       });
       return;
     }
@@ -1369,7 +1368,7 @@ class Component extends DCLogic {
 
   // ---------- actions ----------
   autoGo(to) { if (to === 'next') this.onboardNext(); else this.go(to); }
-  onboard(kind) { this.introNext = kind; if (this.state.store.micAllowed === undefined) this.go('A2'); else this.onboardNext(); }
+  onboard(kind) { this.introNext = kind; const s = this.state.store; if (s.firstRun && s.micAllowed === undefined) this.go('A2'); else this.onboardNext(); }
   onboardNext() { if (this.introNext === 'new') this.go('C1', { phone: '' }); else this.loginEntry(); }
   allowMic(yes) {
     if (yes) {
