@@ -1045,6 +1045,7 @@ body.compact.panel #app aside{display:flex!important}
 <sc-if value="{{b.icMic}}" hint-placeholder-val="{{false}}"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><rect x="9" y="2" width="6" height="12" rx="3"></rect><path d="M19 10v1a7 7 0 0 1-14 0v-1M12 18v4"></path></svg></sc-if>
 <sc-if value="{{b.icSpk}}" hint-placeholder-val="{{false}}"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H2v6h4l5 4z"></path><path d="M15.5 8.5a5 5 0 0 1 0 7"></path><path d="M19 5a10 10 0 0 1 0 14"></path></svg></sc-if>
 <sc-if value="{{b.icRef}}" hint-placeholder-val="{{false}}"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a9 9 0 1 1-3-6.7L21 8"></path><path d="M21 3v5h-5"></path></svg></sc-if>
+<sc-if value="{{b.icCam}}" hint-placeholder-val="{{false}}"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"></path><circle cx="12" cy="13" r="4"></circle></svg></sc-if>
 <sc-if value="{{b.icList}}" hint-placeholder-val="{{false}}"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"></path></svg></sc-if>
 <sc-if value="{{b.icHelp}}" hint-placeholder-val="{{false}}"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 14h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-7a9 9 0 0 1 18 0v7a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3"></path></svg></sc-if>
 <sc-if value="{{b.icSwap}}" hint-placeholder-val="{{false}}"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3 4 7l4 4M4 7h16M16 21l4-4-4-4M20 17H4"></path></svg></sc-if>
@@ -1325,6 +1326,17 @@ class Component extends DCLogic {
     try { if (vOn && navigator.vibrate) navigator.vibrate(pattern || 40); } catch (e) {}
     this.setState({ buzz: vOn ? label : '', lastBuzz: label });
     clearTimeout(this.buzzT); this.buzzT = setTimeout(() => this.setState({ buzz: '' }), 1400);
+  }
+  shot() {
+    const ph = document.querySelector('aside') ? document.querySelector('aside').previousElementSibling : document.body;
+    const f = document.createElement('div');
+    f.setAttribute('aria-hidden', 'true');
+    f.style.cssText = 'position:absolute;inset:0;background:#fff;opacity:.9;z-index:99999;pointer-events:none;transition:opacity .45s ease';
+    if (getComputedStyle(ph).position === 'static') ph.style.position = 'relative';
+    ph.appendChild(f); requestAnimationFrame(() => requestAnimationFrame(() => { f.style.opacity = '0'; }));
+    setTimeout(() => f.remove(), 700);
+    this.vibrate('اهتزازة خفيفة · اتاخدت لقطة الشاشة', [30]);
+    this.later(250, () => this.toast('اتحفظت لقطة الشاشة في الصور.', 'bottom'));
   }
   toast(text, pos, ms) {
     clearTimeout(this.toastT);
@@ -1951,7 +1963,7 @@ class Component extends DCLogic {
     [1, 2, 3].forEach(i => { if (P.length && recentIds.indexOf(i) < 0) recentIds.push(i); });
     let rids = recentIds.slice(0, 3); if (st.trTo && rids.indexOf(st.trTo) < 0) rids = [st.trTo].concat(rids.slice(0, 2));
     const recent = rids.map(id => { const r = this.payee(id), on = st.trTo === id; return { ini: r.ini, nick: r.short || r.nick, on: on, bd: on ? '#F5D27E' : 'transparent', bg: on ? '#FFF6D8' : 'transparent', pick: () => this.pickPayee(id) }; });
-    const A = (label, cls, go, ic, extra) => Object.assign({ single: true, label: label, cls: cls, go: go, h: 56, fs: 14, fw: 700, off: false, icMic: ic === 'mic', icSpk: ic === 'spk', icRef: ic === 'ref', icList: ic === 'list', icBack: ic === 'back', icHelp: false }, extra || {});
+    const A = (label, cls, go, ic, extra) => Object.assign({ single: true, label: label, cls: cls, go: go, h: 56, fs: 14, fw: 700, off: false, icMic: ic === 'mic', icSpk: ic === 'spk', icRef: ic === 'ref', icList: ic === 'list', icCam: ic === 'cam', icBack: ic === 'back', icHelp: false }, extra || {});
     const talk = A('اتكلم بدل الكتابة', 'bs', () => this.go('trVoice'), 'mic', { fs: 15, fw: 600 });
     let actions = [], actB = 107, actGap = 12, padB = 130, bar = true, barB = 247, barX = 20;
     if (sc === 'tr') { actions = st.amtPad ? [] : [A('التالي', 'bp', () => this.trNext()), talk]; padB = st.amtPad ? 150 : 330; barB = st.amtPad ? 110 : barB; }
@@ -1963,10 +1975,11 @@ class Component extends DCLogic {
     else if (sc === 'trDone') {
       actions = [A('العودة للرئيسية', 'bp', () => this.go('home'))];
       if (st.trRes === 'ok') actions.push({ pair: true, h: 56, fs: 15, fw: 600, c1: 'bs', l1: 'إعادة القراءة', g1: () => this.speak(this.appMsg()), pen: false, c2: 'bs', l2: 'التفاصيل', g2: () => this.go('trTx') });
+      if (st.trRes === 'ok') actions.push(A('حفظ لقطة شاشة', 'bs', () => this.shot(), 'cam', { h: 52, fs: 15 }));
       actions.push({ link: true, label: 'تحويل آخر', go: () => this.startTransfer() });
-      bar = false; padB = 300;
+      bar = false; padB = st.trRes === 'ok' ? 360 : 300;
     }
-    else if (sc === 'trTx') { actions = [A('العودة للرئيسية', 'bp', () => this.go('home'))]; bar = false; padB = 200; }
+    else if (sc === 'trTx') { actions = [A('العودة للرئيسية', 'bp', () => this.go('home')), A('حفظ لقطة شاشة', 'bs', () => this.shot(), 'cam', { h: 52, fs: 15 })]; bar = false; padB = 240; }
     else if (sc === 'bal') {
       const show = st.balPhase !== 'loading';
       actions = show ? [A('إعادة قراءة الرصيد', 'bb', () => this.speakBal(false), 'spk', { h: 52, fs: 16 }), A('تحديث الرصيد', 'bs', () => this.balRefresh(), 'ref', { h: 52, fs: 16 }), A('تفاصيل الرصيد', 'bs', () => this.go('balDetails'), 'list', { h: 52, fs: 16 })] : [];
@@ -1975,7 +1988,7 @@ class Component extends DCLogic {
     else if (sc === 'balDetails') { actions = [A('إعادة القراءة', 'bb', () => this.speak(this.appMsg()), 'spk', { h: 52, fs: 16 })]; actB = 177; barB = 112; barX = 14; padB = 240; }
     const v3 = this._v3 = this.vals3();
     if (v3.on) { actions = v3.actions; actB = v3.actB; actGap = v3.actGap; padB = v3.padB; bar = v3.bar; barB = v3.barB; barX = v3.barX; }
-    actions = actions.map(x => Object.assign({ single: false, pair: false, link: false, note: false, voice: false, icSwap: false, icPlus: false, icHelp: false, trash: false, pen: false }, x));
+    actions = actions.map(x => Object.assign({ single: false, pair: false, link: false, note: false, voice: false, icSwap: false, icPlus: false, icHelp: false, icCam: false, trash: false, pen: false }, x));
     const l = sc === 'bal' && st.balPhase !== 'loading' ? this.balLine(a) : { pre: this.appMsg(), hi: '', post: '' };
     if (sc === 'bal' && st.balSilent) { l.pre = 'الرصيد ظاهر على الشاشة ومش هيتقال بصوت عالي، عشان مفيش سماعة.'; l.hi = ''; l.post = ''; }
     if (!l.pre && !l.hi) bar = false;
@@ -2838,7 +2851,7 @@ class Component extends DCLogic {
     const b = { on: S3.indexOf(sc) >= 0 || ['trAsk', 'trVerify', 'trFace', 'trRes', 'blStop'].indexOf(sc) >= 0 || (sc === 'bal' && st.balPhase !== 'loading' && !!this.balErr()) };
     const o = { b3: b, on: b.on, actions: [], actB: 107, actGap: 10, padB: 130, bar: true, barB: 112, barX: 20, tHead: false, title: '', titleSize: 20 };
     if (!b.on) return o;
-    const A = (label, cls, go, ic, extra) => Object.assign({ single: true, pair: false, link: false, note: false, voice: false, label: label, cls: cls, go: go, h: 52, fs: 15, fw: 700, off: false, icMic: false, icSpk: ic === 'spk', icRef: ic === 'ref', icList: false, icBack: false, icHelp: ic === 'help', icSwap: ic === 'swap', icPlus: ic === 'plus' }, extra || {});
+    const A = (label, cls, go, ic, extra) => Object.assign({ single: true, pair: false, link: false, note: false, voice: false, label: label, cls: cls, go: go, h: 52, fs: 15, fw: 700, off: false, icMic: false, icSpk: ic === 'spk', icRef: ic === 'ref', icList: false, icCam: ic === 'cam', icBack: false, icHelp: ic === 'help', icSwap: ic === 'swap', icPlus: ic === 'plus' }, extra || {});
     const P2 = (l1, g1, l2, g2, c1, c2, extra) => Object.assign({ single: false, pair: true, link: false, note: false, voice: false, h: 48, fs: 14.5, fw: 700, c1: c1 || 'bs', l1: l1, g1: g1, c2: c2 || 'bs', l2: l2, g2: g2, pen: false, trash: false }, extra || {});
     const LK = (label, go) => ({ single: false, pair: false, link: true, note: false, voice: false, label: label, go: go });
     const row = (k, v, tap) => ({ k: k, v: v, tap: tap || (() => {}), noTap: !tap, cur: tap ? 'pointer' : 'default' });
@@ -2909,6 +2922,7 @@ class Component extends DCLogic {
         msgBox('تم إلغاء دفع ' + bi.bill + ' بمبلغ ' + this.num(bi.amount) + ' جنيه. مفيش أي مبلغ اتخصم من رصيدك.', 'info');
         o.actions = [A('العودة للرئيسية', 'bp', () => this.go('home'))];
       }
+      if (ok) o.actions.push(A('حفظ لقطة شاشة', 'bs', () => this.shot(), 'cam'));
       o.padB = 240; o.bar = false;
     }
     if (sc === 'blTx') {
@@ -2916,6 +2930,7 @@ class Component extends DCLogic {
       b.big = true; b.bigLabel = 'دفع فاتورة'; b.bigAmt = this.num(bi.amount); setPill('done');
       b.timeline = true; b.tl = [tl('الطلب اتعمل', 'ok'), tl('الطلب اتبعت', 'ok'), tl('تم بنجاح', 'ok')];
       b.rowsOn = true; b.rows = [row('الجهة', bi.co), row('باسم', bi.name), row('رقم الاشتراك', this.grp3(bi.num)), row('رقم الطلب', st.blReq), row('رقم العملية', st.blRef), row('الرصيد قبل العملية', this.num(h.before) + ' جنيه'), row('الرصيد بعد العملية', this.num(h.after) + ' جنيه')];
+      o.actions = [A('العودة للرئيسية', 'bp', () => this.go('home')), A('حفظ لقطة شاشة', 'bs', () => this.shot(), 'cam')];
       o.bar = false; o.padB = 120;
     }
     if (sc === 'blNone') {
@@ -3055,7 +3070,7 @@ class Component extends DCLogic {
     const tog = (label, on, a, b, flip) => ({ label: label, on: on, value: on ? a : b, bg: on ? '#DDEBC6' : '#F8DCD6', color: on ? '#2F5212' : '#8A2A1C', flip: flip });
     const canFill = ['R1', 'R2', 'R3', 'B3', 'B4', 'B5b', 'B6', 'C1', 'C3b', 'C4', 'C7', 'C8', 'tr', 'trPin', 'blNum', 'blPin', 'pyEdit', 'stPin', 'stSup'].indexOf(sc) >= 0 || (sc === 'pyAdd' && st.addStep !== 2);
     const vname = (this.voice() || {}).name;
-    const lightScreens = /^(B|C)/.test(sc);
+    const lightScreens = /^(B|C|R)/.test(sc);
     let activated = true; try { activated = !navigator.userActivation || navigator.userActivation.hasBeenActive; } catch (e) {}
     return {
       v: {
