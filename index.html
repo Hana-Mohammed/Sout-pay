@@ -616,7 +616,7 @@ body.compact.panel #app aside{display:flex!important}
 <div style="margin-top: 18px; font-size: 13.5px; font-weight: 600; color: #1B475D">{{b3.fLabel}}</div>
 <label style="margin-top: 8px; height: 60px; border-radius: 16px; background: #fff; border: 2px solid {{b3.fBd}}; display: flex; align-items: center; gap: 10px; padding: 0 16px">
 <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#1B475D" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><rect x="9" y="2" width="6" height="12" rx="3"></rect><path d="M19 10v1a7 7 0 0 1-14 0v-1M12 18v4"></path></svg>
-<input id="f3" aria-label="{{b3.fLabel}}" inputmode="{{b3.fMode}}" dir="{{b3.fDir}}" autocomplete="off" value="{{b3.fVal}}" onChange="{{b3.onF}}" onKeyDown="{{b3.fKey}}" placeholder="{{b3.fPh}}" style="flex: 1; min-width: 0; border: 0; outline: none; background: transparent; text-align: right; font-size: {{b3.fSize}}px; font-weight: 700; letter-spacing: .5px; color: #1B475D"></input>
+<input id="f3" aria-label="{{b3.fLabel}}" inputmode="{{b3.fInput}}" dir="{{b3.fDir}}" autocomplete="off" value="{{b3.fVal}}" onChange="{{b3.onF}}" onKeyDown="{{b3.fKey}}" placeholder="{{b3.fPh}}" style="flex: 1; min-width: 0; border: 0; outline: none; background: transparent; text-align: right; font-size: {{b3.fSize}}px; font-weight: 700; letter-spacing: .5px; color: #1B475D"></input>
 </label>
 <div role="{{b3.fRole}}" style="margin-top: 7px; font-size: 12px; line-height: 1.6; font-weight: {{b3.fHintW}}; color: {{b3.fHintC}}">{{b3.fHint}}</div>
 </sc-if>
@@ -636,6 +636,15 @@ body.compact.panel #app aside{display:flex!important}
 <sc-if value="{{k.on}}" hint-placeholder-val="{{false}}"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 5 5 9-10"></path></svg></sc-if>
 <span>{{k.label}}</span>
 </button>
+</sc-for>
+</div>
+</sc-if>
+
+<sc-if value="{{b3.fKeysOn}}" hint-placeholder-val="{{false}}">
+<div dir="ltr" style="direction: ltr; margin-top: 16px; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px">
+<sc-for list="{{b3.fKeys}}" as="k" hint-placeholder-count="12">
+<sc-if value="{{k.blank}}" hint-placeholder-val="{{false}}"><span></span></sc-if>
+<sc-if value="{{k.real}}" hint-placeholder-val="{{true}}"><button class="k" onClick="{{k.press}}" aria-label="{{k.aria}}" style="height: 46px; border-radius: 12px; border: 0; background: #fff; box-shadow: 0 2px 6px rgba(27,58,75,.06); font-size: 19px; font-weight: 700; color: #1B475D; display: flex; align-items: center; justify-content: center">{{k.label}}</button></sc-if>
 </sc-for>
 </div>
 </sc-if>
@@ -826,13 +835,20 @@ body.compact.panel #app aside{display:flex!important}
 </div>
 <div style="margin-top: 11px; font-size: 15px; line-height: 24px; font-weight: 700; color: #1B475D">المبلغ</div>
 <label style="margin-top: 9px; height: 64px; border-radius: 18px; background: #fff; border: {{a.amtBw}}px solid {{a.amtBd}}; display: flex; align-items: center; gap: 10px; padding: 0 22px">
-<input id="amt" aria-label="المبلغ بالجنيه" inputmode="decimal" autocomplete="off" dir="ltr" value="{{a.amount}}" onChange="{{a.onAmount}}" onKeyDown="{{a.amtKey}}" placeholder="0" style="flex: 1; min-width: 0; border: 0; outline: none; background: transparent; text-align: right; font-size: 18px; font-weight: 600; color: #1B475D"></input>
+<input id="amt" aria-label="المبلغ بالجنيه" inputmode="none" autocomplete="off" dir="ltr" value="{{a.amount}}" onChange="{{a.onAmount}}" onKeyDown="{{a.amtKey}}" placeholder="0" style="flex: 1; min-width: 0; border: 0; outline: none; background: transparent; text-align: right; font-size: 18px; font-weight: 600; color: #1B475D"></input>
 <span style="font-size: 15px; font-weight: 700; color: #1B475D">جنيه</span>
 </label>
 <sc-if value="{{a.amtErr}}" hint-placeholder-val="{{false}}"><div role="alert" style="margin-top: 8px; font-size: 13px; font-weight: 600; color: #B3261E">{{a.amtErr}}</div></sc-if>
 <div style="margin-top: 11px; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 9px">
 <sc-for list="{{a.quick}}" as="q" hint-placeholder-count="4">
 <button class="chip" onClick="{{q.pick}}" style="height: 44px; border-radius: 22px; border: 1.5px solid #DCE3E6; background: #FAFBFB; font-size: 14px; font-weight: 700; color: #1B475D">{{q.label}}</button>
+</sc-for>
+</div>
+<div style="margin-top: 11px"></div>
+<div dir="ltr" style="direction: ltr; margin-top: 0px; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px">
+<sc-for list="{{a.akeys}}" as="k" hint-placeholder-count="12">
+<sc-if value="{{k.blank}}" hint-placeholder-val="{{false}}"><span></span></sc-if>
+<sc-if value="{{k.real}}" hint-placeholder-val="{{true}}"><button class="k" onClick="{{k.press}}" aria-label="{{k.aria}}" style="height: 46px; border-radius: 12px; border: 0; background: #fff; box-shadow: 0 2px 6px rgba(27,58,75,.06); font-size: 19px; font-weight: 700; color: #1B475D; display: flex; align-items: center; justify-content: center">{{k.label}}</button></sc-if>
 </sc-for>
 </div>
 <div class="ib" style="margin-top: 14px">
@@ -1904,6 +1920,7 @@ class Component extends DCLogic {
       toDesc: p ? p.name + ' · ' + p.method + ' · ينتهي بـ ' + p.last4 + (p.once ? ' · مش هيتحفظ في المستفيدين' : '') : '', onceStart: () => this.onceStart(), toErr: st.trToErr,
       amount: st.trAmt ? this.num(st.trAmt) : '', onAmount: e => this.setAmt(e.target.value), amtKey: e => { if (e.key === 'Enter') this.trNext(); },
       amtErr: st.trAmtErr, amtBd: st.trAmtErr ? '#A3301F' : '#BEC7CC', amtBw: st.trAmtErr ? 2 : 1.5,
+      akeys: ['1', '2', '3', '4', '5', '6', '7', '8', '9', '', '0', 'del'].map(k => ({ label: k === 'del' ? '⌫' : k, aria: k === 'del' ? 'امسح' : k, blank: k === '', real: k !== '', press: k === 'del' ? () => this.setAmt(String(st.trAmt || '').slice(0, -1)) : () => this.setAmt(String(st.trAmt || '') + k) })),
       quick: [100, 200, 500, 1000].map(q => ({ label: this.num(q), pick: () => { this.setAmt(String(q)); this.speak(this.words(q) + ' جنيه'); } })),
       isList: sc === 'trList', payees: P.map(r => ({ ini: r.ini, title: r.nick !== r.name ? r.nick + ' (' + r.name + ')' : r.name, sub: r.method + ' · ينتهي بـ ' + r.last4, pick: () => this.pickPayee(r.id) })),
       noPayees: !P.length, newPayee: () => this.addStart(),
@@ -2752,7 +2769,7 @@ class Component extends DCLogic {
     const setPill = s => { const p = pill(s); b.pill = p[0]; b.pillBg = p[1]; b.pillFg = p[2]; };
     const msgBox = (t, kind) => { b.msg = t; const k = { ok: ['#E8F1EA', '#C7DECD', '#1E5B33', 'm8 12 3 3 5-6'], bad: ['#FDECEC', '#F3C6C6', '#8A1C14', 'm15 9-6 6M9 9l6 6'], warn: ['#FFF6D8', '#F5D27E', '#6B4E00', 'M12 7v5l3 2'], info: ['#fff', '#E4E9EC', '#1B475D', 'M12 11v5M12 8h.01'] }[kind]; b.msgBg = k[0]; b.msgBd = k[1]; b.msgFg = k[2]; b.msgPath = k[3]; };
     const empty = (path, title, body, link, go, top) => { b.empty = true; b.emPath = path; b.emTitle = title; b.emBody = body || ''; b.emLink = link || ''; b.emGo = go || (() => {}); b.emTop = top || 90; b.emBg = '#fff'; b.emR = '18px'; };
-    const fieldOf = (label, val, on, ph, hint, err, mode, size, key) => { b.field = true; b.fLabel = label; b.fVal = val; b.onF = on; b.fPh = ph; b.fHint = err || hint; b.fRole = err ? 'alert' : 'note'; b.fHintC = err ? '#8A1C14' : '#5A7482'; b.fHintW = err ? 600 : 400; b.fBd = err ? '#8A1C14' : '#1F5F99'; b.fMode = mode || 'numeric'; b.fDir = mode === 'text' ? 'rtl' : 'ltr'; b.fSize = size || 20; b.fKey = key || (() => {}); };
+    const fieldOf = (label, val, on, ph, hint, err, mode, size, key) => { b.field = true; b.fLabel = label; b.fVal = val; b.onF = on; b.fPh = ph; b.fHint = err || hint; b.fRole = err ? 'alert' : 'note'; b.fHintC = err ? '#8A1C14' : '#5A7482'; b.fHintW = err ? 600 : 400; b.fBd = err ? '#8A1C14' : '#1F5F99'; b.fMode = mode || 'numeric'; b.fDir = mode === 'text' ? 'rtl' : 'ltr'; b.fSize = size || 20; b.fKey = key || (() => {}); b.fKeysOn = b.fMode === 'numeric'; b.fInput = b.fKeysOn ? 'none' : b.fMode; b.fKeys = b.fKeysOn ? keypad(val, k => on({ target: { value: this.digits(val) + k } }), () => on({ target: { value: this.digits(val).slice(0, -1) } })) : []; };
     const keypad = (val, press, del) => ['1', '2', '3', '4', '5', '6', '7', '8', '9', '', '0', 'del'].map(k => ({ label: k === 'del' ? '⌫' : k, aria: k === 'del' ? 'امسح' : k, blank: k === '', real: k !== '', press: k === 'del' ? del : () => press(k) }));
     const rowsBill = (bi, extra) => [row('النوع', bi.bill), row('الجهة', bi.co), row('باسم', bi.name), row('رقم الاشتراك', this.grp3(bi.num))].concat(extra || []);
     b.rowH = 40; o.barX = 20;
