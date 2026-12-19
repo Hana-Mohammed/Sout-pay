@@ -310,8 +310,10 @@ body.compact.panel #app aside{display:flex!important}
 <div style="flex: 1; overflow-y: auto; position: relative; padding: 0 20px 130px">
 <div style="position: relative; height: 85px">
 <div style="position: absolute; top: 26px; right: 4px; height: 18px; display: flex; align-items: center; gap: 10px; color: #1B475D">
-<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#1B475D" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2v6M4.93 10.93l1.41 1.41M2 18h2M20 18h2M19.07 10.93l-1.41 1.41M22 22H2M8 6l4-4 4 4M16 18a4 4 0 0 0-8 0"></path></svg>
-<span style="font-size: 16px; line-height: 1; font-weight: 400; padding-top: 1px">صباح الخير</span>
+<sc-if value="{{v.gMorn}}" hint-placeholder-val="{{true}}"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#1B475D" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2v6M4.93 10.93l1.41 1.41M2 18h2M20 18h2M19.07 10.93l-1.41 1.41M22 22H2M8 6l4-4 4 4M16 18a4 4 0 0 0-8 0"></path></svg></sc-if>
+<sc-if value="{{v.gDay}}" hint-placeholder-val="{{false}}"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#1B475D" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path></svg></sc-if>
+<sc-if value="{{v.gNight}}" hint-placeholder-val="{{false}}"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#1B475D" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path></svg></sc-if>
+<span style="font-size: 16px; line-height: 1; font-weight: 400; padding-top: 1px">{{v.greeting}}</span>
 </div>
 <h1 style="position: absolute; top: 61px; right: 4px; margin: 0; font-size: 27px; line-height: 1; font-weight: 800; color: #1B475D; white-space: nowrap">أهلًا يا {{v.firstName}}</h1>
 <button onClick="{{openSettings}}" aria-label="الإعدادات" style="position: absolute; left: 4px; top: 23px; width: 48px; height: 48px; border-radius: 50%; border: 0; background: #fff; box-shadow: 0 4px 14px rgba(27,58,75,.12); display: flex; align-items: center; justify-content: center">
@@ -835,20 +837,24 @@ body.compact.panel #app aside{display:flex!important}
 </div>
 <div style="margin-top: 11px; font-size: 15px; line-height: 24px; font-weight: 700; color: #1B475D">المبلغ</div>
 <label style="margin-top: 9px; height: 64px; border-radius: 18px; background: #fff; border: {{a.amtBw}}px solid {{a.amtBd}}; display: flex; align-items: center; gap: 10px; padding: 0 22px">
-<input id="amt" aria-label="المبلغ بالجنيه" inputmode="none" autocomplete="off" dir="ltr" value="{{a.amount}}" onChange="{{a.onAmount}}" onKeyDown="{{a.amtKey}}" placeholder="0" style="flex: 1; min-width: 0; border: 0; outline: none; background: transparent; text-align: right; font-size: 18px; font-weight: 600; color: #1B475D"></input>
+<input id="amt" aria-label="المبلغ بالجنيه" inputmode="none" autocomplete="off" dir="ltr" value="{{a.amount}}" onFocus="{{a.amtOpen}}" onChange="{{a.onAmount}}" onKeyDown="{{a.amtKey}}" placeholder="0" style="flex: 1; min-width: 0; border: 0; outline: none; background: transparent; text-align: right; font-size: 18px; font-weight: 600; color: #1B475D"></input>
 <span style="font-size: 15px; font-weight: 700; color: #1B475D">جنيه</span>
 </label>
 <sc-if value="{{a.amtErr}}" hint-placeholder-val="{{false}}"><div role="alert" style="margin-top: 8px; font-size: 13px; font-weight: 600; color: #B3261E">{{a.amtErr}}</div></sc-if>
-<div style="margin-top: 11px; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 9px">
-<sc-for list="{{a.quick}}" as="q" hint-placeholder-count="4">
-<button class="chip" onClick="{{q.pick}}" style="height: 44px; border-radius: 22px; border: 1.5px solid #DCE3E6; background: #FAFBFB; font-size: 14px; font-weight: 700; color: #1B475D">{{q.label}}</button>
-</sc-for>
-</div>
-<div style="margin-top: 11px"></div>
+<sc-if value="{{a.amtPad}}" hint-placeholder-val="{{false}}">
+<div style="margin-top: 10px"></div>
 <div dir="ltr" style="direction: ltr; margin-top: 0px; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px">
 <sc-for list="{{a.akeys}}" as="k" hint-placeholder-count="12">
 <sc-if value="{{k.blank}}" hint-placeholder-val="{{false}}"><span></span></sc-if>
 <sc-if value="{{k.real}}" hint-placeholder-val="{{true}}"><button class="k" onClick="{{k.press}}" aria-label="{{k.aria}}" style="height: 46px; border-radius: 12px; border: 0; background: #fff; box-shadow: 0 2px 6px rgba(27,58,75,.06); font-size: 19px; font-weight: 700; color: #1B475D; display: flex; align-items: center; justify-content: center">{{k.label}}</button></sc-if>
+</sc-for>
+</div>
+<button onClick="{{a.amtNext}}" style="margin-top: 12px; width: 100%; height: 52px; border-radius: 16px; border: 0; background: #2C4758; font-size: 15px; font-weight: 700; color: #fff">التالي</button>
+<button onClick="{{a.amtClose}}" style="margin-top: 8px; width: 100%; height: 44px; border-radius: 12px; border: 0; background: #EEF2F3; font-size: 14px; font-weight: 700; color: #1B475D">تم</button>
+</sc-if>
+<div style="margin-top: 11px; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 9px">
+<sc-for list="{{a.quick}}" as="q" hint-placeholder-count="4">
+<button class="chip" onClick="{{q.pick}}" style="height: 44px; border-radius: 22px; border: 1.5px solid #DCE3E6; background: #FAFBFB; font-size: 14px; font-weight: 700; color: #1B475D">{{q.label}}</button>
 </sc-for>
 </div>
 <div class="ib" style="margin-top: 14px">
@@ -1317,9 +1323,11 @@ class Component extends DCLogic {
   }
 
   // ---------- navigation ----------
+  // Greeting follows the real clock: 5-12 morning, 12-17 day, otherwise evening
+  greeting() { const h = new Date().getHours(); return h >= 5 && h < 12 ? { t: 'صباح الخير', k: 'm' } : h >= 12 && h < 17 ? { t: 'نهارك سعيد', k: 'd' } : { t: 'مساء الخير', k: 'n' }; }
   go(screen, extra) {
     this.clearTimers(); this.hush(); this.stopRec(); clearTimeout(this.cuT1); clearTimeout(this.cuT2); clearTimeout(this.cuAuto); if (screen !== 'cuCam') this.camOff();
-    this.setState(Object.assign({ barHide: false, screen: screen, pin: '', passErr: '', fieldErr: '', voiceMsg: '', sheet: null, focusTile: null, appMsg: '' }, extra || {}));
+    this.setState(Object.assign({ amtPad: false, barHide: false, screen: screen, pin: '', passErr: '', fieldErr: '', voiceMsg: '', sheet: null, focusTile: null, appMsg: '' }, extra || {}));
   }
   enter() {
     const st = this.state, sc = st.screen;
@@ -1879,7 +1887,7 @@ class Component extends DCLogic {
     const A = (label, cls, go, ic, extra) => Object.assign({ single: true, label: label, cls: cls, go: go, h: 56, fs: 14, fw: 700, off: false, icMic: ic === 'mic', icSpk: ic === 'spk', icRef: ic === 'ref', icList: ic === 'list', icBack: ic === 'back', icHelp: false }, extra || {});
     const talk = A('اتكلم بدل الكتابة', 'bs', () => this.go('trVoice'), 'mic', { fs: 15, fw: 600 });
     let actions = [], actB = 107, actGap = 12, padB = 130, bar = true, barB = 247, barX = 20;
-    if (sc === 'tr') { actions = [A('التالي', 'bp', () => this.trNext()), talk]; padB = 330; }
+    if (sc === 'tr') { actions = st.amtPad ? [] : [A('التالي', 'bp', () => this.trNext()), talk]; padB = st.amtPad ? 150 : 330; barB = st.amtPad ? 110 : barB; }
     else if (sc === 'trList') { actions = []; bar = false; padB = 120; }
     else if (sc === 'trVoice') { actions = [{ voice: true }, { link: true, label: 'اكتب بدل الكلام', go: () => this.go('tr') }]; actGap = 8; padB = 330; bar = false; }
     else if (sc === 'trReview') { actions = [A('تأكيد التحويل', 'bp', () => this.trConfirm()), { pair: true, h: 56, fs: 14, fw: 700, c1: 'bs', l1: 'تعديل', g1: () => this.go('tr'), pen: true, c2: 'bd', l2: 'إلغاء', g2: () => this.trCancel() }]; padB = 290; }
@@ -1921,6 +1929,7 @@ class Component extends DCLogic {
       amount: st.trAmt ? this.num(st.trAmt) : '', onAmount: e => this.setAmt(e.target.value), amtKey: e => { if (e.key === 'Enter') this.trNext(); },
       amtErr: st.trAmtErr, amtBd: st.trAmtErr ? '#A3301F' : '#BEC7CC', amtBw: st.trAmtErr ? 2 : 1.5,
       akeys: ['1', '2', '3', '4', '5', '6', '7', '8', '9', '', '0', 'del'].map(k => ({ label: k === 'del' ? '⌫' : k, aria: k === 'del' ? 'امسح' : k, blank: k === '', real: k !== '', press: k === 'del' ? () => this.setAmt(String(st.trAmt || '').slice(0, -1)) : () => this.setAmt(String(st.trAmt || '') + k) })),
+      amtPad: !!st.amtPad, amtOpen: () => { if (this.state.amtPad) return; this.setState({ amtPad: true }); this.later(120, () => { try { document.getElementById('amt').scrollIntoView({ block: 'start', behavior: 'smooth' }); } catch (e) {} }); }, amtClose: () => this.setState({ amtPad: false }), amtNext: () => { this.trNext(); },
       quick: [100, 200, 500, 1000].map(q => ({ label: this.num(q), pick: () => { this.setAmt(String(q)); this.speak(this.words(q) + ' جنيه'); } })),
       isList: sc === 'trList', payees: P.map(r => ({ ini: r.ini, title: r.nick !== r.name ? r.nick + ' (' + r.name + ')' : r.name, sub: r.method + ' · ينتهي بـ ' + r.last4, pick: () => this.pickPayee(r.id) })),
       noPayees: !P.length, newPayee: () => this.addStart(),
@@ -2984,7 +2993,7 @@ class Component extends DCLogic {
         app: this.APP.indexOf(sc) >= 0, sheetCard: ['leave', 'lock', 'privacy', 'balVoice', 'blNumOk', 'blPriv', 'blSave', 'blEdit', 'pyDel', 'cuPerm', 'cuEar', 'stShare', 'stFinger', 'supReview', 'supSent', 'stReset', 'trCall', 'trOtp', 'blAsk', 'blFinger'].indexOf(st.sheet) >= 0, sheetIn: st.sheetIn, onSheetIn: e => this.setState({ sheetIn: e.target.value.slice(0, 30) }), sh: this.sheetVals(), sheetDismiss: () => { if (st.sheet !== 'lock') this.closeSheet(); },
         intro: sc === 'intro', dark: /^A/.test(sc), light: lightScreens, home: sc === 'home',
         voiceOn: st.voiceOn, voiceOff: !st.voiceOn, logoHint: st.voiceOn ? 'المس اللوجو لإيقاف الصوت' : 'المس اللوجو لتشغيل الصوت', logoLabel: st.voiceOn ? 'إيقاف الصوت' : 'تشغيل الصوت',
-        firstName: acct ? acct.name : '', pending: false, pendingText: '',
+        firstName: acct ? acct.name : '', greeting: this.greeting().t, gMorn: this.greeting().k === 'm', gDay: this.greeting().k === 'd', gNight: this.greeting().k === 'n', pending: false, pendingText: '',
         authFinger: st.auth === 'finger', authFace: st.auth === 'face',
         fingerBorder: st.auth === 'finger' ? '#1B475D' : '#E3E8EB', fingerBg: st.auth === 'finger' ? '#FBF3E6' : '#F5F6F7',
         faceBorder: st.auth === 'face' ? '#1B475D' : '#E3E8EB', faceBg: st.auth === 'face' ? '#FBF3E6' : '#F5F6F7',
