@@ -301,7 +301,7 @@ body.compact.panel #app aside{display:flex!important}
 
 <sc-if value="{{v.home}}" hint-placeholder-val="{{false}}">
 <div style="position: absolute; inset: 0; background: #F7F7F5; display: flex; flex-direction: column">
-<div style="position: absolute; left: 0; right: 0; top: 0; height: 170px; background: linear-gradient(180deg, #F7E6AF 0%, #F7EDC9 55%, rgba(247,247,245,0) 100%)"></div>
+<div style="position: absolute; left: 0; right: 0; top: 0; height: 170px; background: {{v.glowBg}}"></div>
 <div dir="ltr" style="height: 50px; padding: 0 30px; display: flex; align-items: center; justify-content: space-between; font-weight: 600; font-size: 16px; color: #1B475D; position: relative; flex: none">
 <span>9:41</span>
 <div style="position: absolute; left: 50%; top: 10px; width: 118px; height: 34px; margin-left: -59px; border-radius: 20px; background: #000"></div>
@@ -1251,8 +1251,8 @@ class Component extends DCLogic {
       blCat: null, blCo: null, blNum: '', blErr: '', blKey: '', blPin: '', blPinErr: '', blNone: '', blRes: 'ok', blRef: '', blReq: '', blEditI: 0, sheetIn: '', hsQ: '', hsF: 'all', hsSum: false, hsRef: '', hsReading: '', pyQ: '', pyId: null, pyReveal: false, addStep: 1, addKind: 'bank', addNum: '', addErr: '', addNick: '', addFound: null, edNick: '', edDesc: ''
     };
   }
-  componentDidMount() { this.enterKey = this.state.screen + '|' + this.state.introKey; this.enter(); }
-  componentWillUnmount() { this.clearTimers(); this.hush(); }
+  componentDidMount() { this.enterKey = this.state.screen + '|' + this.state.introKey; this.enter(); this._gk = this.greeting().k; this._gt = setInterval(() => { const k = this.greeting().k; if (k !== this._gk) { this._gk = k; this.setState({ greetTick: Date.now() }); } }, 30000); }
+  componentWillUnmount() { clearInterval(this._gt); this.clearTimers(); this.hush(); }
   componentDidUpdate() { const k = this.state.screen + '|' + this.state.introKey; if (k !== this.enterKey) { this.enterKey = k; this.enter(); } }
 
   // ---------- data ----------
@@ -1324,7 +1324,7 @@ class Component extends DCLogic {
 
   // ---------- navigation ----------
   // Greeting follows the real clock: 5-12 morning, 12-17 day, otherwise evening
-  greeting() { const h = new Date().getHours(); return h >= 5 && h < 12 ? { t: 'صباح الخير', k: 'm' } : h >= 12 && h < 17 ? { t: 'نهارك سعيد', k: 'd' } : { t: 'مساء الخير', k: 'n' }; }
+  greeting() { const h = new Date().getHours(); return h >= 5 && h < 12 ? { t: 'صباح الخير', k: 'm', bg: 'linear-gradient(180deg, #F7E6AF 0%, #F7EDC9 55%, rgba(247,247,245,0) 100%)' } : h >= 12 && h < 17 ? { t: 'نهارك سعيد', k: 'd', bg: 'linear-gradient(180deg, rgba(142,189,157,.55) 0%, rgba(142,189,157,.24) 55%, rgba(247,247,245,0) 100%)' } : { t: 'مساء الخير', k: 'n', bg: 'linear-gradient(180deg, rgba(27,71,93,.30) 0%, rgba(27,71,93,.12) 55%, rgba(247,247,245,0) 100%)' }; }
   go(screen, extra) {
     this.clearTimers(); this.hush(); this.stopRec(); clearTimeout(this.cuT1); clearTimeout(this.cuT2); clearTimeout(this.cuAuto); if (screen !== 'cuCam') this.camOff();
     this.setState(Object.assign({ amtPad: false, barHide: false, screen: screen, pin: '', passErr: '', fieldErr: '', voiceMsg: '', sheet: null, focusTile: null, appMsg: '' }, extra || {}));
@@ -2993,7 +2993,7 @@ class Component extends DCLogic {
         app: this.APP.indexOf(sc) >= 0, sheetCard: ['leave', 'lock', 'privacy', 'balVoice', 'blNumOk', 'blPriv', 'blSave', 'blEdit', 'pyDel', 'cuPerm', 'cuEar', 'stShare', 'stFinger', 'supReview', 'supSent', 'stReset', 'trCall', 'trOtp', 'blAsk', 'blFinger'].indexOf(st.sheet) >= 0, sheetIn: st.sheetIn, onSheetIn: e => this.setState({ sheetIn: e.target.value.slice(0, 30) }), sh: this.sheetVals(), sheetDismiss: () => { if (st.sheet !== 'lock') this.closeSheet(); },
         intro: sc === 'intro', dark: /^A/.test(sc), light: lightScreens, home: sc === 'home',
         voiceOn: st.voiceOn, voiceOff: !st.voiceOn, logoHint: st.voiceOn ? 'المس اللوجو لإيقاف الصوت' : 'المس اللوجو لتشغيل الصوت', logoLabel: st.voiceOn ? 'إيقاف الصوت' : 'تشغيل الصوت',
-        firstName: acct ? acct.name : '', greeting: this.greeting().t, gMorn: this.greeting().k === 'm', gDay: this.greeting().k === 'd', gNight: this.greeting().k === 'n', pending: false, pendingText: '',
+        firstName: acct ? acct.name : '', greeting: this.greeting().t, glowBg: this.greeting().bg, gMorn: this.greeting().k === 'm', gDay: this.greeting().k === 'd', gNight: this.greeting().k === 'n', pending: false, pendingText: '',
         authFinger: st.auth === 'finger', authFace: st.auth === 'face',
         fingerBorder: st.auth === 'finger' ? '#1B475D' : '#E3E8EB', fingerBg: st.auth === 'finger' ? '#FBF3E6' : '#F5F6F7',
         faceBorder: st.auth === 'face' ? '#1B475D' : '#E3E8EB', faceBg: st.auth === 'face' ? '#FBF3E6' : '#F5F6F7',
