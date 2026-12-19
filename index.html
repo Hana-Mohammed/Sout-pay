@@ -218,7 +218,7 @@ body.compact.panel #app aside{display:flex!important}
 <sc-for list="{{pinDots}}" as="d" hint-placeholder-count="6">
 <span style="width: {{d.size}}px; height: {{d.size}}px; border-radius: 50%; border: {{d.bw}}px solid {{d.border}}; background: {{d.fill}}"></span>
 </sc-for>
-<input aria-label="{{s.title}}" inputmode="numeric" autocomplete="off" value="{{pin}}" onChange="{{onPinType}}" style="position: absolute; inset: -8px; opacity: 0; width: auto"></input>
+<input aria-label="{{s.title}}" inputmode="none" autocomplete="off" value="{{pin}}" onChange="{{onPinType}}" style="position: absolute; inset: -8px; opacity: 0; width: auto"></input>
 </label>
 <div dir="ltr" style="margin: 15px auto 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px 16px; width: 302px">
 <sc-for list="{{keys}}" as="k" hint-placeholder-count="12">
@@ -264,14 +264,14 @@ body.compact.panel #app aside{display:flex!important}
 </sc-if>
 
 <sc-if value="{{s.otp}}" hint-placeholder-val="{{false}}">
-<input aria-label="الكود" dir="ltr" inputmode="numeric" autocomplete="one-time-code" value="{{otp}}" onChange="{{onOtp}}" placeholder="— — — — — —" style="margin-top: 17px; height: 44px; width: 100%; border-radius: 14px; background: #fff; border: 1.5px solid #3C4852; text-align: center; font-size: 24px; font-weight: 700; letter-spacing: .3em; color: #1B475D; outline: none"></input>
+<input aria-label="الكود" dir="ltr" inputmode="none" autocomplete="one-time-code" value="{{otp}}" onChange="{{onOtp}}" placeholder="— — — — — —" style="margin-top: 17px; height: 44px; width: 100%; border-radius: 14px; background: #fff; border: 1.5px solid #3C4852; text-align: center; font-size: 24px; font-weight: 700; letter-spacing: .3em; color: #1B475D; outline: none"></input>
 <p style="margin: 14px 0 0; text-align: center; font-size: 16px; font-weight: 400; color: #4A5560">إعادة إرسال الكود متاحة بعد 40 ثانية</p>
 <button onClick="{{hearCode}}" style="align-self: center; margin-top: 4px; min-height: 44px; border: 0; background: transparent; font-size: 17.5px; font-weight: 500; color: #1B475D; text-decoration: underline; text-underline-offset: 6px">اسمع الكود في مكالمة</button>
 <div style="margin: auto -34px 0; background: #D3D8DD; padding: 8px 6px 34px">
-<button onClick="{{fillOtp}}" style="display: flex; flex-direction: column; align-items: center; justify-content: center; margin: 0 auto 8px; width: 269px; height: 72px; padding: 6px 10px; border-radius: 12px; border: 1px solid #8C8468; background: #EFE6C4; color: #1B475D; position: relative">
-<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#1B475D" stroke-width="2" stroke-linecap="round" style="position: absolute; left: 10px; top: 12px" aria-hidden="true"><rect x="9" y="2" width="6" height="12" rx="3"></rect><path d="M19 10v1a7 7 0 0 1-14 0v-1M12 18v4"></path></svg>
-<span style="font-size: 15px; font-weight: 600; line-height: 1.2">من الرسايل · المس عشان يتملى</span>
-<span dir="ltr" style="font-size: 17px; font-weight: 800">482 913</span>
+<button onClick="{{fillOtp}}" aria-label="كود من الرسايل 482 913. المس عشان يتملى" style="display: flex; align-items: center; gap: 12px; margin: 2px 8px 12px; width: calc(100% - 16px); min-height: 62px; padding: 8px 14px 8px 16px; border-radius: 18px; border: 0; background: #fff; box-shadow: 0 8px 22px rgba(27,71,93,.16), 0 1px 0 rgba(27,71,93,.06); color: #1B475D; text-align: right">
+<span style="flex: none; width: 40px; height: 40px; border-radius: 50%; background: #FAD564; display: flex; align-items: center; justify-content: center"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#1B475D" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path></svg></span>
+<span style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 1px"><span style="font-size: 12.5px; line-height: 1.5; font-weight: 500; color: #56626B">من الرسايل · المس عشان يتملى</span><span dir="ltr" style="font-size: 21px; line-height: 1.3; font-weight: 800; letter-spacing: .06em; text-align: right">482 913</span></span>
+<span style="flex: none; font-size: 13px; font-weight: 700; color: #1B475D; background: #EEF2F3; border-radius: 999px; padding: 7px 14px">املا</span>
 </button>
 <div dir="ltr" style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px 6px">
 <sc-for list="{{otpKeys}}" as="k" hint-placeholder-count="12">
@@ -1130,6 +1130,16 @@ body.compact.panel #app aside{display:flex!important}
 </div>
 </sc-if>
 
+<sc-if value="{{v.kb.on}}" hint-placeholder-val="{{false}}">
+<div dir="ltr" role="group" aria-label="لوحة المفاتيح" onMouseDown="{{v.kb.keep}}" style="position: absolute; left: 0; right: 0; bottom: 0; z-index: 30; background: #D3D8DD; padding: 8px 8px 26px; box-shadow: 0 -6px 18px rgba(27,71,93,.14)">
+<div style="display: flex; gap: 3px; margin-bottom: 7px"><sc-for list="{{v.kb.r1}}" as="k" hint-placeholder-count="10"><button onClick="{{k.press}}" aria-label="{{k.aria}}" style="flex: {{k.flex}}; min-width: 0; height: 42px; padding: 0; border: 0; border-radius: 7px; background: {{k.bg}}; color: {{k.fg}}; font-size: {{k.fs}}px; font-weight: 600; box-shadow: 0 1px 0 rgba(0,0,0,.25)">{{k.label}}</button></sc-for></div>
+<div style="display: flex; gap: 3px; margin-bottom: 7px"><sc-for list="{{v.kb.r2}}" as="k" hint-placeholder-count="10"><button onClick="{{k.press}}" aria-label="{{k.aria}}" style="flex: {{k.flex}}; min-width: 0; height: 42px; padding: 0; border: 0; border-radius: 7px; background: {{k.bg}}; color: {{k.fg}}; font-size: {{k.fs}}px; font-weight: 600; box-shadow: 0 1px 0 rgba(0,0,0,.25)">{{k.label}}</button></sc-for></div>
+<div style="display: flex; gap: 3px; margin-bottom: 7px"><sc-for list="{{v.kb.r3}}" as="k" hint-placeholder-count="10"><button onClick="{{k.press}}" aria-label="{{k.aria}}" style="flex: {{k.flex}}; min-width: 0; height: 42px; padding: 0; border: 0; border-radius: 7px; background: {{k.bg}}; color: {{k.fg}}; font-size: {{k.fs}}px; font-weight: 600; box-shadow: 0 1px 0 rgba(0,0,0,.25)">{{k.label}}</button></sc-for></div>
+<div style="display: flex; gap: 3px"><sc-for list="{{v.kb.r4}}" as="k" hint-placeholder-count="4"><button onClick="{{k.press}}" aria-label="{{k.aria}}" style="flex: {{k.flex}}; min-width: 0; height: 42px; padding: 0; border: 0; border-radius: 7px; background: {{k.bg}}; color: {{k.fg}}; font-size: {{k.fs}}px; font-weight: 600; box-shadow: 0 1px 0 rgba(0,0,0,.25)">{{k.label}}</button></sc-for></div>
+<sc-if value="{{v.kb.r5on}}" hint-placeholder-val="{{false}}"><div style="display: flex; gap: 3px; margin-top: 7px"><sc-for list="{{v.kb.r5}}" as="k" hint-placeholder-count="1"><button onClick="{{k.press}}" aria-label="{{k.aria}}" style="flex: {{k.flex}}; min-width: 0; height: 42px; padding: 0; border: 0; border-radius: 7px; background: {{k.bg}}; color: {{k.fg}}; font-size: {{k.fs}}px; font-weight: 600; box-shadow: 0 1px 0 rgba(0,0,0,.25)">{{k.label}}</button></sc-for></div></sc-if>
+</div>
+</sc-if>
+
 <sc-if value="{{v.toast}}" hint-placeholder-val="{{false}}">
 <div role="status" style="position: absolute; left: 14px; right: 14px; top: {{v.toastTop}}; bottom: {{v.toastBottom}}; min-height: 52px; border-radius: 14px; background: #12232E; padding: 12px 16px; display: flex; align-items: center; gap: 10px; box-shadow: 0 8px 20px rgba(0,0,0,.18); animation: fadeUp .2s ease-out both">
 <span style="flex: 1; text-align: center; font-size: 15px; font-weight: 600; line-height: 1.5; color: #EEE5C2">{{v.toast}}</span>
@@ -1246,13 +1256,13 @@ class Component extends DCLogic {
       fieldErr: '', passErr: '', passTries: 0, fingerTries: 0, voiceMsg: '',
       voiceOn: true, sheet: null, toast: null, toastPos: 'bottom', buzz: '', lastBuzz: '',
       focusTile: null, missCount: 0, micRing: false, rec: 'الجمل دي بتشتغل في أي متصفح. الميكروفون الحقيقي محتاج Chrome أو Edge.',
-      fingerOk: true, otpAuto: false, activated: false,
+      fingerOk: true, otpAuto: false, kbOn: false, kbMode: 'ar', kbLayer: 'l', kbLang: 'l', kbDig: 'w', activated: false,
       trTo: null, trOnce: null, addOnce: false, trAmt: '', trToErr: '', trAmtErr: '', trPin: '', trPinErr: '', trRes: 'ok', trRef: '', busy: 0, vlog: [], vstep: 'to', vmatch: [], balPhase: 'show', balFresh: false, balSilent: false, headset: true, appMsg: '',
       blCat: null, blCo: null, blNum: '', blErr: '', blKey: '', blPin: '', blPinErr: '', blNone: '', blRes: 'ok', blRef: '', blReq: '', blEditI: 0, sheetIn: '', hsQ: '', hsF: 'all', hsSum: false, hsRef: '', hsReading: '', pyQ: '', pyId: null, pyReveal: false, addStep: 1, addKind: 'bank', addNum: '', addErr: '', addNick: '', addFound: null, edNick: '', edDesc: ''
     };
   }
-  componentDidMount() { this.enterKey = this.state.screen + '|' + this.state.introKey; this.enter(); this._gk = this.greeting().k; this._gt = setInterval(() => { const k = this.greeting().k; if (k !== this._gk) { this._gk = k; this.setState({ greetTick: Date.now() }); } }, 30000); }
-  componentWillUnmount() { clearInterval(this._gt); this.clearTimers(); this.hush(); }
+  componentDidMount() { this._fi = e => { const el = e.target; if (!this.kbQual(el)) return; if (this.kbEl === el && this.state.kbOn) return; this.kbEl = el; this.setState({ kbOn: true, kbMode: /^(numeric|tel|decimal)$/.test(el.getAttribute('inputmode') || '') ? 'num' : 'ar', kbLayer: this.state.kbLang || 'l' }); this.later(180, () => { try { el.scrollIntoView({ block: 'center', behavior: 'smooth' }); } catch (x) {} }); }; this._fo = () => setTimeout(() => { if (!this.kbQual(document.activeElement)) this.setState({ kbOn: false }); }, 160); document.addEventListener('focusin', this._fi); document.addEventListener('focusout', this._fo); this.enterKey = this.state.screen + '|' + this.state.introKey; this.enter(); this._gk = this.greeting().k; this._gt = setInterval(() => { const k = this.greeting().k; if (k !== this._gk) { this._gk = k; this.setState({ greetTick: Date.now() }); } }, 30000); }
+  componentWillUnmount() { document.removeEventListener('focusin', this._fi); document.removeEventListener('focusout', this._fo); clearInterval(this._gt); this.clearTimers(); this.hush(); }
   componentDidUpdate() { const k = this.state.screen + '|' + this.state.introKey; if (k !== this.enterKey) { this.enterKey = k; this.enter(); } }
 
   // ---------- data ----------
@@ -1325,9 +1335,54 @@ class Component extends DCLogic {
   // ---------- navigation ----------
   // Greeting follows the real clock: 5-12 morning, 12-17 day, otherwise evening
   greeting() { const h = new Date().getHours(); return h >= 5 && h < 12 ? { t: 'صباح الخير', k: 'm', bg: 'linear-gradient(180deg, #F7E6AF 0%, #F7EDC9 55%, rgba(247,247,245,0) 100%)' } : h >= 12 && h < 17 ? { t: 'نهارك سعيد', k: 'd', bg: 'linear-gradient(180deg, rgba(142,189,157,.55) 0%, rgba(142,189,157,.24) 55%, rgba(247,247,245,0) 100%)' } : { t: 'مساء الخير', k: 'n', bg: 'linear-gradient(180deg, rgba(27,71,93,.30) 0%, rgba(27,71,93,.12) 55%, rgba(247,247,245,0) 100%)' }; }
+  // ---- On-screen keyboard for any text field (numbers or Arabic letters)
+  kbQual(el) {
+    if (!el || el.tagName !== 'INPUT' || el.type === 'password' || el.getAttribute('inputmode') === 'none' || el.closest('aside')) return false;
+    if (el.offsetParent === null) return false;
+    try { if (getComputedStyle(el).opacity === '0') return false; } catch (e) {}
+    return true;
+  }
+  kbVals() {
+    const st = this.state, num = st.kbMode === 'num', layer = st.kbLayer || 'l', D = st.kbDig === 'a' ? '٠١٢٣٤٥٦٧٨٩' : '0123456789';
+    const el = this.kbEl, cur = el && document.contains(el) ? String(el.value || '') : '', cap = !cur || /\s$/.test(cur);
+    const key = (label, o) => Object.assign({ label: label, aria: label, flex: 1, bg: '#fff', fg: '#1B2A33', fs: 17, press: () => this.kbKey(label) }, o || {});
+    const many = str => Array.from(str).map(c => key(c));
+    const digs = (str, fs) => Array.from(str).map(c => key(D[Number(c)], { fs: fs || 17 }));
+    const del = f => key('⌫', { aria: 'امسح', flex: f || 1.5, bg: '#AEB4BC', press: () => this.kbKey('del') });
+    const done = f => key('تم', { aria: 'تم، اقفل لوحة المفاتيح', flex: f || 1.7, bg: '#1B475D', fg: '#EEE5C2', fs: 15, press: () => this.kbClose() });
+    const fn = (label, aria, f, go) => key(label, { aria: aria, flex: f, bg: '#AEB4BC', fs: 14, press: go });
+    const dig = () => fn(st.kbDig === 'a' ? '123' : '١٢٣', st.kbDig === 'a' ? 'أرقام إنجليزي' : 'أرقام عربي', 1.4, () => this.setState({ kbDig: st.kbDig === 'a' ? 'w' : 'a' }));
+    const space = () => key('مسافة', { aria: 'مسافة', flex: 4, fs: 14, press: () => this.kbKey(' ') });
+    let r1, r2, r3, r4, r5 = [];
+    if (num) {
+      r1 = digs('123', 22); r2 = digs('456', 22); r3 = digs('789', 22);
+      r4 = [dig(), key(D[0], { fs: 22 }), del(1)]; r5 = [done(1)];
+    } else if (layer === 'l') {
+      r1 = many('ضصثقفغعهخحجد'); r2 = many('شسيبلاتنمكطذ'); r3 = many('أئءؤرىةوزظ').concat([del()]);
+      r4 = [fn('١٢٣', 'أرقام ورموز', 1.4, () => this.setState({ kbLayer: 'n' })), fn('EN', 'كيبورد إنجليزي', 1.2, () => this.setState({ kbLayer: 'e', kbLang: 'e' })), space(), done()];
+    } else if (layer === 'e') {
+      const c = t => cap ? t.toUpperCase() : t;
+      r1 = many(c('qwertyuiop')); r2 = many(c('asdfghjkl')); r3 = many(c('zxcvbnm')).concat([del(1.6)]);
+      r4 = [fn('123', 'أرقام ورموز', 1.4, () => this.setState({ kbLayer: 'n' })), fn('ع', 'كيبورد عربي', 1.2, () => this.setState({ kbLayer: 'l', kbLang: 'l' })), key('space', { aria: 'مسافة', flex: 4, fs: 14, press: () => this.kbKey(' ') }), done()];
+    } else {
+      const back = () => fn(st.kbLang === 'e' ? 'ABC' : 'أبج', 'حروف', 1.4, () => this.setState({ kbLayer: st.kbLang === 'e' ? 'e' : 'l' }));
+      r1 = digs('1234567890'); r2 = many('.،؟!-@_/:إآ');
+      r3 = [back()].concat(many('()#&*+%,')).concat([del()]);
+      r4 = [dig(), fn(st.kbLang === 'e' ? 'ع' : 'EN', st.kbLang === 'e' ? 'كيبورد عربي' : 'كيبورد إنجليزي', 1.2, () => this.setState(st.kbLang === 'e' ? { kbLayer: 'l', kbLang: 'l' } : { kbLayer: 'e', kbLang: 'e' })), space(), done()];
+    }
+    return { on: !!st.kbOn, r1: r1, r2: r2, r3: r3, r4: r4, r5: r5, r5on: r5.length > 0, keep: e => e.preventDefault() };
+  }
+  kbKey(ch) {
+    const el = this.kbEl; if (!el || !document.contains(el)) return;
+    const v = String(el.value || ''), next = ch === 'del' ? v.slice(0, -1) : v + ch;
+    Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, 'value').set.call(el, next);
+    el.dispatchEvent(new Event('input', { bubbles: true }));
+    try { el.focus({ preventScroll: true }); } catch (e) {}
+  }
+  kbClose() { const el = this.kbEl; this.setState({ kbOn: false }); try { if (el) el.blur(); } catch (e) {} }
   go(screen, extra) {
     this.clearTimers(); this.hush(); this.stopRec(); clearTimeout(this.cuT1); clearTimeout(this.cuT2); clearTimeout(this.cuAuto); if (screen !== 'cuCam') this.camOff();
-    this.setState(Object.assign({ amtPad: false, barHide: false, screen: screen, pin: '', passErr: '', fieldErr: '', voiceMsg: '', sheet: null, focusTile: null, appMsg: '' }, extra || {}));
+    this.setState(Object.assign({ kbOn: false, amtPad: false, barHide: false, screen: screen, pin: '', passErr: '', fieldErr: '', voiceMsg: '', sheet: null, focusTile: null, appMsg: '' }, extra || {}));
   }
   enter() {
     const st = this.state, sc = st.screen;
@@ -2999,6 +3054,7 @@ class Component extends DCLogic {
         faceBorder: st.auth === 'face' ? '#1B475D' : '#E3E8EB', faceBg: st.auth === 'face' ? '#FBF3E6' : '#F5F6F7',
         sheetListen: st.sheet === 'listen', sheetAmbig: st.sheet === 'ambig', sheetMicDenied: st.sheet === 'micDenied',
         micRing: st.micRing ? '#1B475D' : 'transparent',
+        kb: this.kbVals(),
         toast: st.toast, toastTop: st.toastPos === 'top' ? '54px' : 'auto', toastBottom: st.toastPos === 'top' ? 'auto' : (sc === 'home' ? '126px' : this.APP.indexOf(sc) >= 0 ? '120px' : '40px'),
         buzz: st.buzz
       },
