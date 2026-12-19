@@ -711,7 +711,7 @@ body.compact.panel #app aside{display:flex!important}
 <div dir="ltr" role="img" aria-label="{{b3.pinAria}}" style="margin-top: 14px; display: flex; justify-content: center; gap: 10px">
 <sc-for list="{{b3.dots}}" as="d" hint-placeholder-count="6"><span style="width: 17px; height: 17px; border-radius: 50%; background: {{d.bg}}; border: 2px solid #1B475D"></span></sc-for>
 </div>
-<input aria-label="الرقم السري، 6 أرقام" type="password" inputmode="numeric" value="{{b3.pinVal}}" onChange="{{b3.onPin}}" style="position: absolute; opacity: 0; width: 1px; height: 1px; pointer-events: none"></input>
+<input aria-label="الرقم السري، 4 أرقام" type="password" inputmode="none" value="{{b3.pinVal}}" onChange="{{b3.onPin}}" style="position: absolute; opacity: 0; width: 1px; height: 1px; pointer-events: none"></input>
 <div dir="ltr" style="margin-top: 16px; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px">
 <sc-for list="{{b3.keys}}" as="k" hint-placeholder-count="12">
 <sc-if value="{{k.blank}}" hint-placeholder-val="{{false}}"><span></span></sc-if>
@@ -816,6 +816,11 @@ body.compact.panel #app aside{display:flex!important}
 <span style="font-size: 12px; line-height: 1.4; font-weight: 500; color: #1B475D">اختار من المستفيدين</span>
 </button>
 </div>
+<button onClick="{{a.onceStart}}" style="margin-top: 14px; width: 100%; min-height: 60px; border-radius: 16px; border: 1.5px dashed #BEC7CC; background: #FAFBFB; padding: 8px 14px; display: flex; align-items: center; gap: 12px; text-align: right">
+<span style="flex: none; width: 40px; height: 40px; border-radius: 50%; background: #EEF2F3; display: flex; align-items: center; justify-content: center"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#2C4758" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 9l1.5-5h15L21 9M3 9v11h18V9M3 9h18M9 20v-6h6v6"></path></svg></span>
+<span style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px"><span style="font-size: 14px; line-height: 1.4; font-weight: 700; color: #1B475D">تحويل لمحل أو رقم جديد</span><span style="font-size: 12px; line-height: 1.4; color: #56626B">من غير ما تسجله في المستفيدين</span></span>
+<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#1B475D" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"></path></svg>
+</button>
 <sc-if value="{{a.toDesc}}" hint-placeholder-val="{{false}}"><div style="margin-top: 14px; padding: 0 8px; text-align: center; font-size: 12.5px; line-height: 1.5; color: #4A5560">{{a.toDesc}}</div></sc-if>
 <sc-if value="{{a.toErr}}" hint-placeholder-val="{{false}}"><div role="alert" style="margin-top: 12px; padding: 0 8px; font-size: 13px; font-weight: 600; color: #B3261E">{{a.toErr}}</div></sc-if>
 </div>
@@ -909,8 +914,17 @@ body.compact.panel #app aside{display:flex!important}
 <span>{{a.pinErr}}</span>
 </div>
 </sc-if>
-<input id="pinIn" type="password" aria-label="الرقم السري، 6 أرقام" inputmode="numeric" autocomplete="off" value="{{a.pin}}" onChange="{{a.onPin}}" style="margin-top: 16px; width: 100%; height: 71px; border-radius: 22px; background: #fff; border: 3px solid #1F5F99; text-align: center; font-size: 30px; letter-spacing: .5em; color: #1B475D; outline: none"></input>
-<p style="margin: 14px 0 0; text-align: center; font-size: 13px; font-weight: 500; color: #4A5560">تم إدخال {{a.pinCount}} من 6</p>
+<div dir="ltr" role="img" aria-label="{{a.pinAria}}" style="margin-top: 18px; display: flex; justify-content: center; gap: 12px">
+<sc-for list="{{a.pdots}}" as="d" hint-placeholder-count="4"><span style="width: 19px; height: 19px; border-radius: 50%; background: {{d.bg}}; border: 2.5px solid #1B475D"></span></sc-for>
+</div>
+<input id="pinIn" type="password" aria-label="{{a.pinLabel}}" inputmode="none" autocomplete="off" value="{{a.pin}}" onChange="{{a.onPin}}" style="position: absolute; opacity: 0; width: 1px; height: 1px; pointer-events: none"></input>
+<p style="margin: 12px 0 0; text-align: center; font-size: 13px; font-weight: 500; color: #4A5560">تم إدخال {{a.pinCount}} من {{a.pinMax}}</p>
+<div dir="ltr" style="direction: ltr; margin-top: 14px; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px">
+<sc-for list="{{a.pkeys}}" as="k" hint-placeholder-count="12">
+<sc-if value="{{k.blank}}" hint-placeholder-val="{{false}}"><span></span></sc-if>
+<sc-if value="{{k.real}}" hint-placeholder-val="{{true}}"><button class="k" onClick="{{k.press}}" aria-label="{{k.aria}}" style="height: 52px; border-radius: 14px; border: 0; background: #fff; box-shadow: 0 2px 6px rgba(27,58,75,.06); font-size: 20px; font-weight: 700; color: #1B475D; display: flex; align-items: center; justify-content: center">{{k.label}}</button></sc-if>
+</sc-for>
+</div>
 </sc-if>
 
 <sc-if value="{{a.isBusy}}" hint-placeholder-val="{{false}}">
@@ -1211,7 +1225,7 @@ class Component extends DCLogic {
       voiceOn: true, sheet: null, toast: null, toastPos: 'bottom', buzz: '', lastBuzz: '',
       focusTile: null, missCount: 0, micRing: false, rec: 'الجمل دي بتشتغل في أي متصفح. الميكروفون الحقيقي محتاج Chrome أو Edge.',
       fingerOk: true, otpAuto: true, activated: false,
-      trTo: null, trAmt: '', trToErr: '', trAmtErr: '', trPin: '', trPinErr: '', trRes: 'ok', trRef: '', busy: 0, vlog: [], vstep: 'to', vmatch: [], balPhase: 'show', balFresh: false, balSilent: false, headset: true, appMsg: '',
+      trTo: null, trOnce: null, addOnce: false, trAmt: '', trToErr: '', trAmtErr: '', trPin: '', trPinErr: '', trRes: 'ok', trRef: '', busy: 0, vlog: [], vstep: 'to', vmatch: [], balPhase: 'show', balFresh: false, balSilent: false, headset: true, appMsg: '',
       blCat: null, blCo: null, blNum: '', blErr: '', blKey: '', blPin: '', blPinErr: '', blNone: '', blRes: 'ok', blRef: '', blReq: '', blEditI: 0, sheetIn: '', hsQ: '', hsF: 'all', hsSum: false, hsRef: '', hsReading: '', pyQ: '', pyId: null, pyReveal: false, addStep: 1, addKind: 'bank', addNum: '', addErr: '', addNick: '', addFound: null, edNick: '', edDesc: ''
     };
   }
@@ -1221,7 +1235,7 @@ class Component extends DCLogic {
 
   // ---------- data ----------
   seed(n) {
-    const m = { name: 'محمد', fullName: 'محمد أحمد', phone: '01012345678', gender: 'm', auth: 'finger', passcode: '135792', pin: '246813', headphone: 'yes', balance: 10000, payees: true, history: [], held: [] };
+    const m = { name: 'محمد', fullName: 'محمد أحمد', phone: '01012345678', gender: 'm', auth: 'finger', passcode: '135792', pin: '2468', headphone: 'yes', balance: 10000, payees: true, history: [], held: [] };
     if (n === 1) return { scenario: 1, accounts: {}, deviceUser: null, firstRun: true };
     const s5 = this.seed5(n, m); if (s5) return s5;
     return { scenario: 2, accounts: { '01012345678': m }, deviceUser: '01012345678', firstRun: false };
@@ -1345,7 +1359,7 @@ class Component extends DCLogic {
       C5: { title: 'حساب جديد', step: 'الخطوة 2 من 4', pill: 'listen', msg: 'أكلمك بصيغة المذكر ولا المؤنث؟', gender: 1 },
       C6: { title: 'حساب جديد', step: 'الخطوة 3 من 4', pill: 'listen', msg: 'تحب تدخل بالبصمة ولا بـFace ID؟', authPick: 1, primary: 'التالي', primaryGo: () => this.go('C7') },
       C7: { title: 'رمز الدخول', step: 'الخطوة 4 من 4', pill: 'speak', msg: 'اختار رمز دخول من 6 أرقام، مش متتالية ومش متكررة.', dots: 1 },
-      C8: { title: 'الرقم السري', step: 'الخطوة 4 من 4', pill: 'speak', msg: 'دلوقتي اختار الرقم السري للعمليات المالية، 6 أرقام، ومختلف عن رمز الدخول.', dots: 1 },
+      C8: { title: 'الرقم السري', step: 'الخطوة 4 من 4', pill: 'speak', msg: 'دلوقتي اختار الرقم السري للعمليات المالية، 4 أرقام، مش متتالية ومش متكررة.', dots: 1 },
       C9: { title: 'اتعمل حسابك', step: 'سؤال أخير', headphones: 1, pill: 'listen', msg: 'تحب البيانات المالية زي الرصيد والمبالغ ما تتقالش بصوت عالي إلا لو فيه سماعة متوصلة؟', primary: 'أيوه', primaryGo: () => this.finishSignup('yes'), links: [L('لأ', () => this.finishSignup('no')), L('تخطى', () => this.finishSignup('skip'))] }
     };
     const c = m[sc] || { msg: '' };
@@ -1403,10 +1417,13 @@ class Component extends DCLogic {
     if (this.state.screen === 'B2') { this.setState({ fingerTries: Math.min(n, 3) }); this.speak('ما اتعرفتش عليك. جرب تاني.'); }
     else this.go('B2', { fingerTries: n });
   }
+  // Login Code = 6 digits, money PIN = 4 digits
+  codeLen() { return this.state.screen === 'C8' ? 4 : 6; }
+  trLen() { const st = this.state; return st.screen === 'stPin' && (st.cpStep === 'f1' || st.cpStep === 'f2') ? 6 : 4; }
   pinPress(d) {
-    const st = this.state; if (st.pin.length >= 6) return;
+    const st = this.state, n = this.codeLen(); if (st.pin.length >= n) return;
     const pin = st.pin + d; this.setState({ pin: pin, passErr: '' });
-    if (pin.length === 6) this.later(260, () => this.pinDone(pin));
+    if (pin.length === n) this.later(260, () => this.pinDone(pin));
   }
   pinDone(pin) {
     const sc = this.state.screen;
@@ -1443,16 +1460,16 @@ class Component extends DCLogic {
     else if (sc === 'R3') { this.setState({ pin: st.newPass }); this.later(300, () => this.pinDone(st.newPass)); }
     else if (sc === 'B3' || sc === 'B6') { const acc = st.store.accounts[sc === 'B3' ? st.store.deviceUser : st.phone]; if (acc) { this.setState({ pin: acc.passcode }); this.later(300, () => this.pinDone(acc.passcode)); } }
     else if (sc === 'C7') { this.setState({ pin: '135792' }); this.later(300, () => this.pinDone('135792')); }
-    else if (sc === 'C8') { this.setState({ pin: '246813' }); this.later(300, () => this.pinDone('246813')); }
+    else if (sc === 'C8') { this.setState({ pin: '2468' }); this.later(300, () => this.pinDone('2468')); }
     else if (sc === 'tr') { const P = this.myPayees(); if (P.length) this.setState({ trTo: P[0].id, trToErr: '' }); this.setAmt('500'); }
     else if (sc === 'trPin') { const acc = this.acc(); if (acc) this.trPinType(acc.pin); }
     else if (sc === 'blNum') this.setState({ blNum: this.state.blCo === 'مياه القاهرة' ? '456120987' : '123456789', blErr: '' });
     else if (sc === 'blPin') { const acc = this.acc(); if (acc) { this.setState({ blPin: acc.pin }); this.later(260, () => this.billPinDone(acc.pin)); } }
-    else if (sc === 'pyAdd' && st.addStep === 1) this.setState({ addKind: 'bank', addNum: '10023457788', addErr: '' });
+    else if (sc === 'pyAdd' && st.addStep === 1) this.setState(st.addOnce ? { addKind: 'wallet', addNum: '01066677788', addErr: '' } : { addKind: 'bank', addNum: '10023457788', addErr: '' });
     else if (sc === 'pyAdd' && st.addStep === 3) this.setState({ addNick: 'حسام الشغل' });
     else if (sc === 'pyAdd' && st.addStep === 4) { const acc = this.acc(); if (acc) this.trPinType(acc.pin); }
     else if (sc === 'pyEdit') this.setState({ edNick: 'محمد أخويا الكبير' });
-    else if (sc === 'stPin') { const acc = this.acc(); if (acc) this.trPinType(st.cpStep === 'f1' ? acc.passcode : st.cpStep === 'f2' ? '482913' : st.cpStep === 1 ? acc.pin : st.cpStep === 2 ? '582914' : st.cpNew); }
+    else if (sc === 'stPin') { const acc = this.acc(); if (acc) this.trPinType(st.cpStep === 'f1' ? acc.passcode : st.cpStep === 'f2' ? '482913' : st.cpStep === 1 ? acc.pin : st.cpStep === 2 ? '5829' : st.cpNew); }
     else if (sc === 'stSup') this.setState({ supText: 'المشكلة في تحويل محمد' });
   }
   toggleVoice() {
@@ -1602,7 +1619,7 @@ class Component extends DCLogic {
     const has = a.payees === undefined ? a.phone === '01012345678' : a.payees;
     return has ? this.payeeList() : [];
   }
-  payee(id) { return this.myPayees().find(p => p.id === id) || this.payeeList().find(p => p.id === id) || null; }
+  payee(id) { if (id === 'once') return this.state.trOnce || null; return this.myPayees().find(p => p.id === id) || this.payeeList().find(p => p.id === id) || null; }
   num(n) { return Number(n || 0).toLocaleString('en-US'); }
   words(n) {
     n = Math.round(Number(n) || 0); if (n === 0) return 'صفر';
@@ -1638,6 +1655,7 @@ class Component extends DCLogic {
     if (sc === 'trFace') return this.go(this.state.faceFor === 'pin' ? 'stForgot' : 'trVerify');
     if (m5[sc]) return this.go(m5[sc]);
     if (m4[sc]) return this.go(m4[sc], sc === 'cuHow' ? { cuMode: this.state.cuMode || 'one', cuPh: 'ready' } : sc === 'cuSum' ? { cuMode: 'count', cuPh: 'empty' } : null);
+    if (sc === 'pyAdd' && this.state.addOnce && this.state.addStep === 1) return this.go('tr');
     if (sc === 'pyAdd') return this.state.addStep > 1 && this.state.addStep < 4 ? this.go('pyAdd', { addStep: this.state.addStep - 1, addKind: this.state.addKind, addNum: this.state.addNum, addFound: this.state.addFound, addNick: this.state.addNick }) : this.go('py');
     if (m3[sc]) return this.go(m3[sc]);
     if (map[sc]) return this.go(map[sc], sc === 'balDetails' ? { balPhase: 'show', balFresh: false } : null);
@@ -1676,9 +1694,9 @@ class Component extends DCLogic {
   }
   lockSheet() { this.setState({ sheet: 'lock' }); this.vibrate('اهتزاز طويل · العمليات اتقفلت', [300]); this.speak('اتقفلت العمليات المالية 30 دقيقة عشان الرقم السري اتكتب غلط 3 مرات. تقدر تشوف رصيدك وسجلك عادي.'); }
   trPinType(v) {
-    const d = this.digits(v).slice(0, 6);
+    const n = this.trLen(), d = this.digits(v).slice(0, n);
     this.setState({ trPin: d, trPinErr: '' });
-    if (d.length === 6) this.later(260, () => (this.state.screen === 'stPin' ? this.cpDone(d) : this.trPinDone(d)));
+    if (d.length === n) this.later(260, () => (this.state.screen === 'stPin' ? this.cpDone(d) : this.trPinDone(d)));
   }
   trPinDone(pin) {
     const a = this.acc(); if (!a) return;
@@ -1700,8 +1718,8 @@ class Component extends DCLogic {
     const ref = 'SP-' + (st.store.nextRef || 10245);
     this.setStore(s => {
       const x = s.accounts[a.phone]; x.balance = x.balance - amt;
-      x.history = x.history || []; x.history.unshift({ ref: ref, type: 'transfer', to: p.name, toId: p.id, method: p.method, last4: p.last4, amount: amt, after: x.balance, at: '14 ديسمبر، 9:41 ص', status: 'done' });
-      const hl = x.hist || this.hist(); x.hist = hl.slice(); x.hist.unshift({ ref: ref, type: 'out', title: p.name, toId: p.id, day: 'النهارده', time: '9:41 ص', amount: amt, status: 'done', before: x.balance + amt, after: x.balance, req: String(482913 + ((s.nextRef || 10245) - 10245)).replace(/(\d{3})(\d{3})/, '$1 $2') });
+      x.history = x.history || []; x.history.unshift({ ref: ref, type: 'transfer', to: p.name, toId: p.once ? null : p.id, method: p.method, last4: p.last4, amount: amt, after: x.balance, at: '14 ديسمبر، 9:41 ص', status: 'done' });
+      const hl = x.hist || this.hist(); x.hist = hl.slice(); x.hist.unshift({ ref: ref, type: 'out', title: p.name, toId: p.once ? null : p.id, day: 'النهارده', time: '9:41 ص', amount: amt, status: 'done', before: x.balance + amt, after: x.balance, req: String(482913 + ((s.nextRef || 10245) - 10245)).replace(/(\d{3})(\d{3})/, '$1 $2') });
       s.nextRef = (s.nextRef || 10245) + 1; return s;
     });
     this.vibrate('اهتزازتين خفاف · التحويل نجح', [40, 60, 40]);
@@ -1883,7 +1901,7 @@ class Component extends DCLogic {
       tHead: v3.on ? v3.tHead : isTr, bHead: isBal, stopVoice: () => { this.hush(); this.vibrate('اهتزاز · الصوت وقف'); }, replay: () => this.enterApp(),
       padB: padB, progress: isTr && sc !== 'trTx' && !(sc === 'trFace' && st.faceFor === 'pin'), steps: steps,
       isDetails: sc === 'tr', cardPadB: 14, recent: recent, openList: () => this.go('trList'),
-      toDesc: p ? p.name + ' · ' + p.method + ' · ينتهي بـ ' + p.last4 : '', toErr: st.trToErr,
+      toDesc: p ? p.name + ' · ' + p.method + ' · ينتهي بـ ' + p.last4 + (p.once ? ' · مش هيتحفظ في المستفيدين' : '') : '', onceStart: () => this.onceStart(), toErr: st.trToErr,
       amount: st.trAmt ? this.num(st.trAmt) : '', onAmount: e => this.setAmt(e.target.value), amtKey: e => { if (e.key === 'Enter') this.trNext(); },
       amtErr: st.trAmtErr, amtBd: st.trAmtErr ? '#A3301F' : '#BEC7CC', amtBw: st.trAmtErr ? 2 : 1.5,
       quick: [100, 200, 500, 1000].map(q => ({ label: this.num(q), pick: () => { this.setAmt(String(q)); this.speak(this.words(q) + ' جنيه'); } })),
@@ -1894,7 +1912,9 @@ class Component extends DCLogic {
       vchips: vchips.map(t => ({ label: t, say: () => { this.setState({ rec: 'قلت: «' + t + '»' }); this.voiceTurn(t); } })), voiceListen: () => this.startRec(false),
       isReview: sc === 'trReview', toIni: p ? p.ini : '', toName: p ? p.name : '', toMethod: p ? p.method + ' · ينتهي بـ ' + p.last4 : '', amountTxt: this.num(amt),
       rows: sc === 'trReview' ? rowsReview : sc === 'trDone' ? rowsDone : sc === 'trTx' ? rowsTx : [],
-      isPin: sc === 'trPin' || sc === 'stPin' || (sc === 'pyAdd' && st.addStep === 4), pinHead: sc === 'stPin' ? { 1: 'اكتب الرقم السري الحالي', 2: 'اختار الرقم السري الجديد', 3: 'اكتب الرقم السري الجديد تاني', f1: 'اكتب رمز الدخول', f2: 'اكتب كود التأكيد' }[st.cpStep || 1] : 'أدخل الرقم السري', pinSub: sc === 'stPin' ? { 1: 'عشان نتأكد إنك إنت.', 2: 'للعمليات المالية، 6 أرقام، مش متتالية ومش متكررة.', 3: 'للتأكيد.', f1: 'رمز الدخول بتاعك، 6 أرقام.', f2: 'الكود اللي وصلك في رسالة (محاكاة): 482 913' }[st.cpStep || 1] : sc === 'pyAdd' ? 'لإضافة مستفيد جديد، عشان نحميك من الاحتيال.' : 'لتأكيد تحويل ' + this.num(amt) + ' جنيه ل' + (p ? p.name : ''), pin: st.trPin, onPin: e => this.trPinType(e.target.value), pinErr: st.trPinErr, pinCount: st.trPin.length,
+      isPin: sc === 'trPin' || sc === 'stPin' || (sc === 'pyAdd' && st.addStep === 4), pinHead: sc === 'stPin' ? { 1: 'اكتب الرقم السري الحالي', 2: 'اختار الرقم السري الجديد', 3: 'اكتب الرقم السري الجديد تاني', f1: 'اكتب رمز الدخول', f2: 'اكتب كود التأكيد' }[st.cpStep || 1] : 'أدخل الرقم السري', pinSub: sc === 'stPin' ? { 1: 'عشان نتأكد إنك إنت.', 2: 'للعمليات المالية، 4 أرقام، مش متتالية ومش متكررة.', 3: 'للتأكيد.', f1: 'رمز الدخول بتاعك، 6 أرقام.', f2: 'الكود اللي وصلك في رسالة (محاكاة): 482 913' }[st.cpStep || 1] : sc === 'pyAdd' ? 'لإضافة مستفيد جديد، عشان نحميك من الاحتيال.' : 'لتأكيد تحويل ' + this.num(amt) + ' جنيه ل' + (p ? p.name : ''), pin: st.trPin, onPin: e => this.trPinType(e.target.value), pinErr: st.trPinErr, pinCount: st.trPin.length, pinMax: this.trLen(),
+      pdots: Array.from({ length: this.trLen() }, (_, i) => ({ bg: i < st.trPin.length ? '#1B475D' : '#fff' })), pinAria: 'تم إدخال ' + st.trPin.length + ' من ' + this.trLen(), pinLabel: (st.screen === 'stPin' && (st.cpStep === 'f1' || st.cpStep === 'f2') ? 'الكود، ' : 'الرقم السري، ') + this.trLen() + ' أرقام',
+      pkeys: ['1', '2', '3', '4', '5', '6', '7', '8', '9', '', '0', 'del'].map(k => ({ label: k === 'del' ? '⌫' : k, aria: k === 'del' ? 'امسح' : k, blank: k === '', real: k !== '', press: k === 'del' ? () => this.setState({ trPin: this.state.trPin.slice(0, -1) }) : () => this.trPinType(this.state.trPin + k) })),
       isBusy: sc === 'trBusy', busyText: st.busy ? 'جاري تنفيذ التحويل…' : 'ثواني من فضلك… بنراجع العملية.',
       isDone: sc === 'trDone', resOk: ok, resCancel: !ok, resBg: ok ? '#DDEBE2' : '#EEF2F3', resTitle: ok ? 'تم التحويل بنجاح' : 'تم إلغاء التحويل',
       resBody: ok ? 'تم تحويل ' + this.num(amt) + ' جنيه ل' + (p ? p.name : '') + '. رصيدك المتاح دلوقتي ' + this.num(a.balance) + ' جنيه.' : 'ما اتحوّلش أي مبلغ. رصيدك زي ما هو: ' + this.num(a.balance) + ' جنيه.',
@@ -2038,7 +2058,7 @@ class Component extends DCLogic {
     if (sc === 'stV') return 'الصوت. المساعد الصوتي، المهلة، وإذن الميكروفون.';
     if (sc === 'stP') return 'الخصوصية. الرد عبر السماعة، وسياسة الصوت والصور.';
     if (sc === 'stS') return 'الأمان. إحنا عمرنا ما هنطلب منك الرقم السري أو كود التحقق.';
-    if (sc === 'stPin') return { 1: 'اكتب الرقم السري الحالي.', 2: 'دلوقتي اختار الرقم السري للعمليات المالية، 6 أرقام، مش متتالية ومش متكررة.', 3: 'اكتب الرقم السري الجديد تاني للتأكيد.', f1: 'الخطوة 1 من 4: اكتب رمز الدخول.', f2: 'الخطوة 2 من 4: اكتب الكود اللي وصلك في رسالة.' }[st.cpStep || 1];
+    if (sc === 'stPin') return { 1: 'اكتب الرقم السري الحالي.', 2: 'دلوقتي اختار الرقم السري للعمليات المالية، 4 أرقام، مش متتالية ومش متكررة.', 3: 'اكتب الرقم السري الجديد تاني للتأكيد.', f1: 'الخطوة 1 من 4: اكتب رمز الدخول.', f2: 'الخطوة 2 من 4: اكتب الكود اللي وصلك في رسالة.' }[st.cpStep || 1];
     if (sc === 'stForgot') return 'هنتأكد إنك إنت. عشان تعمل رقم سري جديد، هنطلب رمز الدخول، وبعدين كود على موبايلك، وبعدين صورة لوشك أو مكالمة لو مفيش صورة.';
     if (sc === 'stH') return 'مركز المساعدة. شرح كل خدمة ومواضيع عامة.';
     if (sc === 'stArt') { const x = this.arts()[st.artId]; return x ? x[0] + '. ' + x[1].join(' ') : ''; }
@@ -2258,10 +2278,10 @@ class Component extends DCLogic {
     if (k !== 'offline') this.setSim('next', 'ok');
     this.mut((x, s) => {
       const before = x.balance;
-      if (k === 'failed') x.hist.unshift({ ref: ref, type: 'out', title: p.name, toId: p.id, day: 'النهارده', time: '9:41 ص', amount: amt, status: 'failed', before: before, after: before, req: req, why: 'التحويل ما اتنفذش لأن الطلب ما وصلناش. فلوسك ما اتخصمتش.' });
+      if (k === 'failed') x.hist.unshift({ ref: ref, type: 'out', title: p.name, toId: p.once ? null : p.id, day: 'النهارده', time: '9:41 ص', amount: amt, status: 'failed', before: before, after: before, req: req, why: 'التحويل ما اتنفذش لأن الطلب ما وصلناش. فلوسك ما اتخصمتش.' });
       else {
         x.balance -= amt; x.held = (x.held || []).concat([{ ref: ref, kind: 'out', hold: k, title: 'تحويل ل' + p.name, to: p.name, status: this.holdName(k), amount: amt }]);
-        x.hist.unshift({ ref: ref, type: 'out', title: p.name, toId: p.id, day: 'النهارده', time: '9:41 ص', amount: amt, status: 'pending', hold: k, before: before, after: x.balance, req: req });
+        x.hist.unshift({ ref: ref, type: 'out', title: p.name, toId: p.once ? null : p.id, day: 'النهارده', time: '9:41 ص', amount: amt, status: 'pending', hold: k, before: before, after: x.balance, req: req });
       }
       s.nextRef = nr + 1;
     });
@@ -2349,7 +2369,7 @@ class Component extends DCLogic {
       m.balance = 9150; m.histPlus = base; m.held = [{ ref: 'SP-10242', kind: 'out', hold: 'pending', title: 'تحويل لمحمد أحمد علي', to: 'محمد أحمد علي', status: 'قيد التأكيد', amount: 500 }, { ref: 'SP-10241', kind: 'bill', key: 'كهرباء جنوب القاهرة|123456789', hold: 'review', title: 'دفع فاتورة كهربا', to: 'كهرباء جنوب القاهرة', status: 'موقوف للمراجعة', amount: 350 }];
       return { scenario: 4, accounts: { '01012345678': m }, deviceUser: '01012345678', firstRun: false, nextRef: 10245 };
     }
-    if (n === 5) { const a = { name: 'سلمى', fullName: 'سلمى حسن', phone: '01098765432', gender: 'f', auth: 'finger', passcode: '135792', pin: '246813', headphone: 'no', balance: 0, payees: false, history: [], held: [], hist: [], plist: [], saved: [] }; return { scenario: 5, accounts: { '01098765432': a }, deviceUser: '01098765432', firstRun: false }; }
+    if (n === 5) { const a = { name: 'سلمى', fullName: 'سلمى حسن', phone: '01098765432', gender: 'f', auth: 'finger', passcode: '135792', pin: '2468', headphone: 'no', balance: 0, payees: false, history: [], held: [], hist: [], plist: [], saved: [] }; return { scenario: 5, accounts: { '01098765432': a }, deviceUser: '01098765432', firstRun: false }; }
     if (n === 6) return { scenario: 6, accounts: { '01012345678': m }, deviceUser: '01012345678', firstRun: false, micAllowed: false, sim: { net: 'off', svc: 'ok', next: 'ok', bal: 'ok' } };
     return null;
   }
@@ -2563,8 +2583,8 @@ class Component extends DCLogic {
     return Object.assign({ key: st.blKey, co: st.blCo, num: st.blNum, cat: st.blCat, bill: cat.bill }, b);
   }
   billPinPress(d) {
-    const p = (this.state.blPin + d).slice(0, 6); this.setState({ blPin: p, blPinErr: '' });
-    if (p.length === 6) this.later(260, () => this.billPinDone(p));
+    const p = (this.state.blPin + d).slice(0, 4); this.setState({ blPin: p, blPinErr: '' });
+    if (p.length === 4) this.later(260, () => this.billPinDone(p));
   }
   billPinDone(pin) {
     const a = this.acc();
@@ -2605,8 +2625,18 @@ class Component extends DCLogic {
   payeeOpen(id) { this.go('pyD', { pyId: id, pyReveal: false }); }
   addStart() {
     if (this.sim().net === 'off') { const m = 'الإضافة محتاجة إنترنت. جرب تاني لما الاتصال يرجع.'; this.vibrate('اهتزازتين · مفيش إنترنت', [60, 80, 60]); this.speak(m); return this.toast(m, 'bottom', 4000); }
-    this.go('pyAdd', { addStep: 1, addKind: 'bank', addNum: '', addErr: '', addNick: '', addFound: null }); }
-  accDir() { return { bank: { '10023457788': { name: 'حسام عبد الرحمن فريد', ini: 'ح ع' } }, wallet: { '01055512345': { name: 'رنا خالد سليم', ini: 'ر خ' } }, insta: { '01122233344': { name: 'عمر خالد ناصر', ini: 'ع خ' } } }; }
+    this.go('pyAdd', { addOnce: false, addStep: 1, addKind: 'bank', addNum: '', addErr: '', addNick: '', addFound: null }); }
+  // One-time recipient (a shop or any number): used for this transfer only, never saved in the beneficiaries.
+  onceStart() {
+    if (this.sim().net === 'off') { const m = 'التحويل لرقم جديد محتاج إنترنت. جرب تاني لما الاتصال يرجع.'; this.vibrate('اهتزازتين · مفيش إنترنت', [60, 80, 60]); this.speak(m); return this.toast(m, 'bottom', 4000); }
+    this.go('pyAdd', { addOnce: true, addStep: 1, addKind: 'wallet', addNum: '', addErr: '', addNick: '', addFound: null });
+  }
+  onceUse() {
+    const st = this.state, f = st.addFound, n = st.addNum; if (!f) return;
+    const o = { id: 'once', once: true, nick: f.name, short: f.name.split(' ').slice(0, 2).join(' '), name: f.name, ini: f.ini, method: this.kindName(st.addKind), last4: n.slice(-4), acct: this.grp3(n), desc: '' };
+    this.go('tr', { trTo: 'once', trOnce: o, addOnce: false, trToErr: '', appMsg: 'اخترت ' + o.name + '، ' + o.method + ' المنتهي بـ' + o.last4 + '. مش هيتحفظ في المستفيدين.' });
+  }
+  accDir() { return { bank: { '10023457788': { name: 'حسام عبد الرحمن فريد', ini: 'ح ع' }, '10099887766': { name: 'محل النور للأدوات المنزلية', ini: 'م ن' } }, wallet: { '01055512345': { name: 'رنا خالد سليم', ini: 'ر خ' }, '01066677788': { name: 'سوبر ماركت الأمانة', ini: 'س أ' } }, insta: { '01122233344': { name: 'عمر خالد ناصر', ini: 'ع خ' } } }; }
   addNext() {
     const st = this.state, n = st.addNum;
     if (n.length < 8) { const m = 'رقم الحساب ناقص. راجعه وجرب تاني.'; this.setState({ addErr: m }); this.vibrate('اهتزازتين · فيه غلط', [60, 80, 60]); return this.speak(m); }
@@ -2655,6 +2685,7 @@ class Component extends DCLogic {
     if (sc === 'hsTx') { const h = this.hist().find(x => x.ref === st.hsRef); return h ? this.hsLine(h) : ''; }
     if (sc === 'py') { const P = this.myPayees(); return P.length ? 'المستفيدين. عندك ' + P.length + ' مستفيدين.' : 'لسه مفيش مستفيدين محفوظين عندك. تحب تضيف مستفيد جديد؟'; }
     if (sc === 'pyD') { const p = this.payee(st.pyId); return p ? (p.nick !== p.name ? p.nick + '، ' : '') + p.name + '، ' + p.method + ' ينتهي بـ' + p.last4 + '.' : ''; }
+    if (sc === 'pyAdd' && st.addOnce) { const f = st.addFound; return st.addErr || ({ 1: 'تحويل لمحل أو رقم جديد، الخطوة 1 من 2. اختار نوع الحساب واكتب رقمه. مش هيتحفظ في المستفيدين.', 2: f ? 'الحساب ده باسم ' + f.name + '. هل ده اللي عايز تحوّله؟ مش هيتحفظ في المستفيدين.' : '' })[st.addStep]; }
     if (sc === 'pyAdd') { const f = st.addFound; return st.addErr || ({ 1: 'إضافة مستفيد، الخطوة 1 من 4. اختار نوع الحساب واكتب رقمه، باللمس أو بالصوت.', 2: f ? 'الحساب ده باسم ' + f.name + '. هل ده الشخص اللي عايز تضيفه؟' : '', 3: 'تحب تسمية اسم مختصر؟ زي «محمد أخويا». بيسهل عليك تلاقيه وتحوّله بصوتك.', 4: 'لإضافة مستفيد جديد، أدخل الرقم السري عشان نحميك من الاحتيال.' })[st.addStep]; }
     if (sc === 'pyEdit') return 'تعديل. تقدر تغير الاسم المختصر والوصف بس.';
     return '';
@@ -2698,7 +2729,7 @@ class Component extends DCLogic {
     if (sc === 'pyD') { if (/حول|تحويل/.test(n)) return this.go('tr', { trTo: st.pyId, trAmt: '' }); if (/عدل/.test(n)) { const p = this.payee(st.pyId); return this.go('pyEdit', { edNick: p.nick, edDesc: p.desc || '' }); } if (/احذف|حذف|امسح/.test(n)) return this.setState({ sheet: 'pyDel' }); if (/رقم/.test(n)) return this.setState({ pyReveal: true }); }
     if (sc === 'pyAdd') {
       if (st.addStep === 1) { if (/بنك/.test(n)) return this.setState({ addKind: 'bank' }); if (/محفظه/.test(n)) return this.setState({ addKind: 'wallet' }); if (/انستاباي/.test(n)) return this.setState({ addKind: 'insta' }); const d = this.digits(text); if (d) return this.setState({ addNum: d.slice(0, 16), addErr: '' }); if (/متابعه|كمل/.test(n)) return this.addNext(); }
-      if (st.addStep === 2) { if (yes) return this.go('pyAdd', { addStep: 3, addFound: st.addFound, addNum: st.addNum, addKind: st.addKind, addNick: '' }); if (no || /غلط/.test(n)) return this.go('pyAdd', { addStep: 1, addKind: st.addKind, addNum: '', addErr: '' }); }
+      if (st.addStep === 2) { if (yes && st.addOnce) return this.onceUse(); if (yes) return this.go('pyAdd', { addStep: 3, addFound: st.addFound, addNum: st.addNum, addKind: st.addKind, addNick: '' }); if (no || /غلط/.test(n)) return this.go('pyAdd', { addStep: 1, addKind: st.addKind, addNum: '', addErr: '' }); }
       if (st.addStep === 3) { if (/تخطي|تخطى/.test(n)) return this.go('pyAdd', { addStep: 4, addFound: st.addFound, addNum: st.addNum, addKind: st.addKind, addNick: '', trPin: '' }); if (/التالي/.test(n)) return this.go('pyAdd', { addStep: 4, addFound: st.addFound, addNum: st.addNum, addKind: st.addKind, addNick: st.addNick, trPin: '' }); return this.setState({ addNick: String(text).trim().slice(0, 30) }); }
     }
     if (sc === 'pyEdit') { if (/حفظ|احفظ/.test(n)) return this.payeeSave(); return this.setState({ edNick: String(text).trim().slice(0, 30) }); }
@@ -2727,7 +2758,7 @@ class Component extends DCLogic {
     b.rowH = 40; o.barX = 20;
     if (this.S4.indexOf(sc) >= 0) return this.vals4(o, b, { A, P2, LK, setPill, msgBox });
     const r5 = this.vals5(o, b, { A, P2, LK, setPill, msgBox, tl, row, empty }); if (r5) return r5;
-    o.title = { bl: 'دفع الفواتير', blCo: 'فاتورة ' + ((cats[st.blCat] || {}).label || '').replace(/^ال/, 'ال'), blNum: st.blCo || '', blLoad: 'دفع الفواتير', blReview: 'مراجعة الفاتورة', blConfirm: 'تأكيد الدفع', blPin: 'دفع الفواتير', blBusy: 'دفع الفواتير', blDone: 'نتيجة الدفع', blTx: 'تفاصيل العملية', blNone: st.blCo || '', blMine: 'فواتيري', hs: 'سجل المعاملات', hsTx: 'تفاصيل العملية', py: 'المستفيدين', pyD: '', pyAdd: 'إضافة مستفيد', pyEdit: 'تعديل' }[sc];
+    o.title = { bl: 'دفع الفواتير', blCo: 'فاتورة ' + ((cats[st.blCat] || {}).label || '').replace(/^ال/, 'ال'), blNum: st.blCo || '', blLoad: 'دفع الفواتير', blReview: 'مراجعة الفاتورة', blConfirm: 'تأكيد الدفع', blPin: 'دفع الفواتير', blBusy: 'دفع الفواتير', blDone: 'نتيجة الدفع', blTx: 'تفاصيل العملية', blNone: st.blCo || '', blMine: 'فواتيري', hs: 'سجل المعاملات', hsTx: 'تفاصيل العملية', py: 'المستفيدين', pyD: '', pyAdd: st.addOnce ? 'تحويل الأموال' : 'إضافة مستفيد', pyEdit: 'تعديل' }[sc];
     if (/^bl/.test(sc)) o.titleSize = 20; else o.titleSize = 18;
     if (/^py/.test(sc)) o.tHead = true;
 
@@ -2761,8 +2792,8 @@ class Component extends DCLogic {
     }
     if (sc === 'blPin') {
       const bi = this.billInfo(); b.pin = true; b.pinFor = 'لتأكيد دفع ' + this.num(bi.amount) + ' جنيه ل' + bi.co; b.pinErr = st.blPinErr;
-      b.dots = [0, 1, 2, 3, 4, 5].map(i => ({ bg: i < st.blPin.length ? '#1B475D' : '#fff' })); b.pinAria = 'تم إدخال ' + st.blPin.length + ' من 6'; b.pinVal = st.blPin;
-      b.onPin = e => { const d = this.digits(e.target.value).slice(0, 6); this.setState({ blPin: d }); if (d.length === 6) this.later(260, () => this.billPinDone(d)); };
+      b.dots = [0, 1, 2, 3].map(i => ({ bg: i < st.blPin.length ? '#1B475D' : '#fff' })); b.pinAria = 'تم إدخال ' + st.blPin.length + ' من 4'; b.pinVal = st.blPin;
+      b.onPin = e => { const d = this.digits(e.target.value).slice(0, 4); this.setState({ blPin: d }); if (d.length === 4) this.later(260, () => this.billPinDone(d)); };
       b.keys = keypad(st.blPin, k => this.billPinPress(k), () => this.setState({ blPin: st.blPin.slice(0, -1) }));
       o.bar = false;
     }
@@ -2862,7 +2893,7 @@ class Component extends DCLogic {
       o.padB = 220; o.barB = 230;
     }
     if (sc === 'pyAdd') {
-      b.stepBars = true; b.stepText = 'الخطوة ' + st.addStep + ' من 4'; b.bars = [1, 2, 3, 4].map(i => ({ bg: i === st.addStep ? '#F5D27E' : i < st.addStep ? '#1B475D' : '#E4E9EC' }));
+      b.stepBars = true; b.stepText = 'الخطوة ' + st.addStep + ' من ' + (st.addOnce ? 2 : 4); b.bars = (st.addOnce ? [1, 2] : [1, 2, 3, 4]).map(i => ({ bg: i === st.addStep ? '#F5D27E' : i < st.addStep ? '#1B475D' : '#E4E9EC' }));
       if (st.addStep === 1) {
         b.kinds = true; b.kindList = [['bank', 'حساب بنك'], ['wallet', 'محفظة موبايل'], ['insta', 'إنستاباي']].map(k => { const on = st.addKind === k[0]; return { label: k[1], on: on, bg: on ? '#1B475D' : '#fff', bd: on ? '#1B475D' : '#E4E9EC', fg: on ? '#fff' : '#1B475D', pick: () => this.setState({ addKind: k[0], addErr: '' }) }; });
         fieldOf(st.addKind === 'bank' ? 'رقم الحساب' : 'رقم الموبايل', st.addNum, e => this.setState({ addNum: this.digits(e.target.value).slice(0, 16), addErr: '' }), '', 'ممكن تقوله بصوتك. هنقراه عليك مجموعات من 3.', st.addErr, 'numeric', 20, e => { if (e.key === 'Enter') this.addNext(); });
@@ -2870,8 +2901,8 @@ class Component extends DCLogic {
       }
       if (st.addStep === 2) {
         const f = st.addFound || { name: '', ini: '' };
-        b.person = true; b.pIni = f.ini; b.pPre = 'الحساب ده باسم'; b.pName = f.name; b.pSub = this.kindName(st.addKind) + ' · ' + this.grp3(st.addNum); b.pQ = 'هل ده الشخص اللي عايز تضيفه؟';
-        o.actions = [A('أيوه، هو ده', 'bp', () => this.go('pyAdd', { addStep: 3, addFound: f, addNum: st.addNum, addKind: st.addKind, addNick: '' })), A('لا، الرقم غلط', 'bs', () => this.go('pyAdd', { addStep: 1, addKind: st.addKind, addNum: '', addErr: '' }))]; o.bar = false;
+        b.person = true; b.pIni = f.ini; b.pPre = 'الحساب ده باسم'; b.pName = f.name; b.pSub = this.kindName(st.addKind) + ' · ' + this.grp3(st.addNum); b.pQ = st.addOnce ? 'هل ده اللي عايز تحوّله؟ مش هيتحفظ في المستفيدين.' : 'هل ده الشخص اللي عايز تضيفه؟';
+        o.actions = [A(st.addOnce ? 'أيوه، كمّل التحويل' : 'أيوه، هو ده', 'bp', () => st.addOnce ? this.onceUse() : this.go('pyAdd', { addStep: 3, addFound: f, addNum: st.addNum, addKind: st.addKind, addNick: '' })), A('لا، الرقم غلط', 'bs', () => this.go('pyAdd', { addStep: 1, addKind: st.addKind, addNum: '', addErr: '' }))]; o.bar = false;
       }
       if (st.addStep === 3) {
         b.ask = 'تحب تسمية اسم مختصر؟'; b.askSub = 'زي «محمد أخويا». بيسهل عليك تلاقيه وتحوّله بصوتك.';
@@ -2947,8 +2978,8 @@ class Component extends DCLogic {
       },
       a: this.appVals(), b3: this._v3.b3, b4: this._b4 || { on: false }, s: c, ringA: this.ring()[0], ringB: this.ring()[1], dots: this.dots(), keys: keys, otpKeys: otpKeys, tiles: T, chips: chips,
       pin: st.pin, otp: st.otp, 
-      pinDots: [0, 1, 2, 3, 4, 5].map(i => ({ fill: i < st.pin.length ? '#1B475D' : '#fff', border: i < st.pin.length ? '#FAD564' : '#1B475D', size: i < st.pin.length ? 22 : 16, bw: i < st.pin.length ? 3 : 2 })),
-      onPinType: e => { const d = this.digits(e.target.value).slice(0, 6); this.setState({ pin: d, passErr: '' }); if (d.length === 6) this.later(260, () => this.pinDone(d)); },
+      pinDots: Array.from({ length: this.codeLen() }, (_, i) => ({ fill: i < st.pin.length ? '#1B475D' : '#fff', border: i < st.pin.length ? '#FAD564' : '#1B475D', size: i < st.pin.length ? 22 : 16, bw: i < st.pin.length ? 3 : 2 })),
+      onPinType: e => { const n = this.codeLen(), d = this.digits(e.target.value).slice(0, n); this.setState({ pin: d, passErr: '' }); if (d.length === n) this.later(260, () => this.pinDone(d)); },
       onOtp: e => this.otpType(e.target.value),
       onFieldKey: e => { if (e.key === 'Enter' && c.primaryGo) c.primaryGo(); },
       onPhoneTouch: () => { if (!st.activated) { this.setState({ activated: true }); let busy = false; try { busy = window.speechSynthesis.speaking; } catch (e) {} if (sc !== 'intro' && !busy) this.later(50, () => this.enter()); } },
@@ -2974,7 +3005,7 @@ class Component extends DCLogic {
         screenName: NAMES[sc] || sc, needTap: !activated && sc !== 'intro',
         scenarios: scen, say: sayList, rec: st.rec,
         noFill: !canFill, fillBg: canFill ? '#fff' : '#F3F4F6', fillColor: canFill ? '#1B475D' : '#6B7680',
-        passcode: '135 792', pin: '246 813',
+        passcode: '135 792', pin: '2468',
         cam: [['5', '5'], ['10', '10'], ['20', '20'], ['50', '50'], ['100', '100'], ['200', '200'], ['fake', 'ممكن مزورة'], ['unsure', 'مش متأكد'], ['unknown', 'مش معروفة'], ['unsup', 'مش مدعومة'], ['multi', 'أكتر من ورقة'], ['low', 'إضاءة ضعيفة'], ['glare', 'انعكاس']].map(x => ({ label: x[1], go: () => this.cuSim(x[0]) })), camOff: sc !== 'cuCam', camBg: sc === 'cuCam' ? '#fff' : '#F3F4F6', camFg: sc === 'cuCam' ? '#1B475D' : '#8A949C',
         camNote: sc === 'cuCam' ? (st.camLive ? 'الكاميرا الحقيقية شغالة للعرض بس، والتعرف نفسه محاكاة. اختار الورقة اللي «قدام الكاميرا»:' : 'الكاميرا الحقيقية مش متاحة في المعاينة، فبنحاكيها. اختار الورقة اللي «قدام الكاميرا»:') : 'افتح «التعرف على العملات» من الرئيسية الأول.',
         toggles: [
