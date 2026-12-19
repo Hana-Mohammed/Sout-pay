@@ -1795,7 +1795,7 @@ class Component extends DCLogic {
     this.vibrate('اهتزاز · اتلغى');
     this.go('trDone', { trRes: 'cancel' });
   }
-  lockSheet() { this.setState({ sheet: 'lock' }); this.vibrate('اهتزاز طويل · العمليات اتقفلت', [300]); this.speak('اتقفلت العمليات المالية 30 دقيقة عشان الرقم السري اتكتب غلط 3 مرات. تقدر تشوف رصيدك وسجلك عادي.'); }
+  lockSheet() { this.setState({ sheet: 'lock' }); this.vibrate('اهتزاز طويل · العمليات اتقفلت', [300]); this.speak('اتقفلت العمليات المالية 10 دقايق عشان الرقم السري اتكتب غلط 3 مرات. تقدر تشوف رصيدك وسجلك عادي.'); }
   trPinType(v) {
     const n = this.trLen(), d = this.digits(v).slice(0, n);
     this.setState({ trPin: d, trPinErr: '' });
@@ -1806,11 +1806,11 @@ class Component extends DCLogic {
     if (pin === a.pin) { this.setStore(s => { s.accounts[a.phone].pinTries = 0; return s; }); if (this.state.screen === 'pyAdd') return this.addFinish(); this.go('trBusy', { busy: 0 }); return; }
     const tries = (a.pinTries || 0) + 1;
     if (tries >= 3) {
-      this.setStore(s => { s.accounts[a.phone].pinTries = 0; s.accounts[a.phone].lockUntil = Date.now() + 30 * 60000; return s; });
+      this.setStore(s => { s.accounts[a.phone].pinTries = 0; s.accounts[a.phone].lockUntil = Date.now() + 10 * 60000; return s; });
       this.go('home', { trTo: null, trAmt: '' }); this.later(80, () => this.lockSheet()); return;
     }
     this.setStore(s => { s.accounts[a.phone].pinTries = tries; return s; });
-    const msg = tries === 1 ? 'الرقم السري مش صح. فاضل محاولتين.' : 'الرقم السري مش صح. فاضل محاولة واحدة، وبعدها العمليات هتتقفل 30 دقيقة.';
+    const msg = tries === 1 ? 'الرقم السري مش صح. فاضل محاولتين.' : 'الرقم السري مش صح. فاضل محاولة واحدة، وبعدها العمليات هتتقفل 10 دقايق.';
     this.vibrate('اهتزازتين · الرقم السري غلط', [60, 80, 60]);
     this.setState({ trPin: '', trPinErr: msg }); this.speak(msg);
     this.later(120, () => { try { document.getElementById('pinIn').focus({ preventScroll: true }); } catch (e) {} });
@@ -1943,7 +1943,7 @@ class Component extends DCLogic {
     const s3 = this.sheet3(); if (s3) return Object.assign({ input: false, icInfo: false, icLock: false, icSpk: false, icStar: false, icTrash: false, body: '', icPath: '' }, s3);
     const sh = this.state.sheet, B = (label, cls, go) => ({ label: label, cls: cls, go: go });
     if (sh === 'leave') return { title: 'العملية لسه ما خلصتش', body: 'لو خرجت دلوقتي التحويل مش هيتنفذ.', icInfo: true, btns: [B('كمّل التحويل', 'bp', () => this.setState({ sheet: null })), B('اخرج وألغي', 'bd', () => this.go('home', { trTo: null, trAmt: '' }))] };
-    if (sh === 'lock') return { title: 'العمليات المالية اتقفلت 30 دقيقة', body: 'الرقم السري اتكتب غلط 3 مرات. تقدر تشوف رصيدك وسجلك عادي. (في النموذج: «إعادة ضبط» من اللوحة بتفك القفل.)', icLock: true, btns: [B('تمام', 'bp', () => this.setState({ sheet: null }))] };
+    if (sh === 'lock') return { title: 'العمليات المالية اتقفلت 10 دقايق', body: 'الرقم السري اتكتب غلط 3 مرات. تقدر تشوف رصيدك وسجلك عادي. (في النموذج: «إعادة ضبط» من اللوحة بتفك القفل.)', icLock: true, btns: [B('تمام', 'bp', () => this.setState({ sheet: null }))] };
     if (sh === 'privacy') return { title: 'مفيش سماعة متوصلة', body: 'عشان خصوصيتك، الرصيد مش هيتقال بصوت عالي. تقدر تقراه على الشاشة.', icSpk: true, btns: [B('اقرا على الشاشة بس', 'bp', () => { this.setState({ sheet: null }); this.speak('تمام، الرصيد ظاهر على الشاشة.'); }), B('اسمعه بصوت عالي', 'bs', () => this.speakBal(true))] };
     if (sh === 'balVoice') return { title: 'أنا بسمعك…', body: 'قول طلبك، أو المس واحد من دول:', icSpk: true, btns: [B('اقرا رصيدي', 'bs', () => this.speakBal(false)), B('حدّث الرصيد', 'bs', () => { this.closeSheet(); this.balRefresh(); }), B('تفاصيل الرصيد', 'bs', () => this.go('balDetails')), B('إلغاء', 'bd', () => { this.closeSheet(); this.speak('تم إلغاء المساعد الصوتي'); })] };
     return { title: '', body: '', btns: [] };
@@ -2698,7 +2698,7 @@ class Component extends DCLogic {
     const a = this.acc();
     if (pin === a.pin) { this.setStore(s => { s.accounts[a.phone].pinTries = 0; return s; }); return this.go('blBusy', { busy: 0 }); }
     const tries = (a.pinTries || 0) + 1;
-    if (tries >= 3) { this.setStore(s => { s.accounts[a.phone].pinTries = 0; s.accounts[a.phone].lockUntil = Date.now() + 30 * 60000; return s; }); this.go('home'); return this.later(80, () => this.lockSheet()); }
+    if (tries >= 3) { this.setStore(s => { s.accounts[a.phone].pinTries = 0; s.accounts[a.phone].lockUntil = Date.now() + 10 * 60000; return s; }); this.go('home'); return this.later(80, () => this.lockSheet()); }
     this.setStore(s => { s.accounts[a.phone].pinTries = tries; return s; });
     const m = tries === 1 ? 'الرقم السري مش صح. فاضل محاولتين.' : 'الرقم السري مش صح. فاضل محاولة واحدة.';
     this.vibrate('اهتزازتين · الرقم السري غلط', [60, 80, 60]); this.setState({ blPin: '', blPinErr: m }); this.speak(m);
