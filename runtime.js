@@ -37,25 +37,25 @@
   var uid = 0;
   function id(node) { return node._uid || (node._uid = ++uid); }
 
-  function expand(nodes, scope, path, out) {
+  function expand(nodes, scope, path, out, raw) {
     nodes.forEach(function (n) {
       if (n.nodeType === 3) {
         var t = value(n.nodeValue, scope);
         if (t == null || typeof t === 'boolean') t = '';
-        out.push({ key: id(n) + path, text: String(t) });
+        out.push({ key: id(n) + path, text: !raw && app.say ? app.say(String(t)) : String(t) });
         return;
       }
       if (n.nodeType !== 1) return;
       var tag = n.localName;
       if (tag === 'sc-if') {
-        if (value(n.getAttribute('value'), scope)) expand(Array.from(n.childNodes), scope, path, out);
+        if (value(n.getAttribute('value'), scope)) expand(Array.from(n.childNodes), scope, path, out, raw);
         return;
       }
       if (tag === 'sc-for') {
         var list = value(n.getAttribute('list'), scope), as = n.getAttribute('as');
         (Array.isArray(list) ? list : []).forEach(function (item, i) {
           var s = {}; s[as] = item; s.$index = i;
-          expand(Array.from(n.childNodes), scope.concat([s]), path + '.' + i, out);
+          expand(Array.from(n.childNodes), scope.concat([s]), path + '.' + i, out, raw);
         });
         return;
       }
@@ -64,8 +64,11 @@
         if (a.name.indexOf('on') === 0) { var f = value(a.value, scope); if (typeof f === 'function') on[a.name.slice(2)] = f; }
         else attrs[a.name] = a.value.indexOf('{{') < 0 ? a.value : value(a.value, scope);
       });
+      // the test panel is not part of the app: never reworded
+      var skip = raw || tag === 'aside';
+      if (!skip && app.say) ['aria-label', 'placeholder'].forEach(function (k) { if (typeof attrs[k] === 'string') attrs[k] = app.say(attrs[k]); });
       var kids = [];
-      expand(Array.from(n.childNodes), scope, path, kids);
+      expand(Array.from(n.childNodes), scope, path, kids, skip);
       out.push({ key: id(n) + path, tag: tag, ns: n.namespaceURI, attrs: attrs, on: on, kids: kids });
     });
     return out;
