@@ -553,7 +553,7 @@ body.compact.panel #app aside{display:flex!important}
 <div class="cd" style="margin-top: 12px; padding: 14px 16px">
 <div style="display: flex; align-items: center; gap: 8px">
 <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#1B475D" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"></path></svg>
-<span style="flex: 1; font-size: 14px; font-weight: 700; color: #1B475D">ملخص نوفمبر</span>
+<span style="flex: 1; font-size: 14px; font-weight: 700; color: #1B475D">ملخص ديسمبر</span>
 <button onClick="{{b3.toggleSum}}" aria-label="{{b3.sumAria}}" style="height: 48px; padding: 0 12px; border-radius: 16px; border: 0; background: #EEF2F3; font-size: 14px; font-weight: 600; color: #1B475D">{{b3.sumBtn}}</button>
 </div>
 <sc-if value="{{b3.sumOpen}}" hint-placeholder-val="{{false}}">
@@ -810,7 +810,7 @@ body.compact.panel #app aside{display:flex!important}
 <span style="font-size: 14px; font-weight: 600; color: #1B475D">آخر رصيد محفوظ: غير مؤكد</span>
 <span dir="ltr" style="margin-top: 2px; font-size: 44px; line-height: 1.15; font-weight: 800; color: #4D3F00">{{k.amt}}</span>
 <span style="font-size: 18px; font-weight: 700; color: #4D3F00">جنيه</span>
-<span style="margin-top: 4px; font-size: 14px; color: #1B475D">يوم 29 نوفمبر الساعة 10:30 الصبح</span>
+<span style="margin-top: 4px; font-size: 14px; color: #1B475D">يوم 13 ديسمبر الساعة 10:30 الصبح</span>
 <sc-if value="{{k.note}}" hint-placeholder-val="{{false}}"><span style="margin-top: 8px; font-size: 14px; line-height: 1.6; font-weight: 600; color: #6B4E00">{{k.note}}</span></sc-if>
 </div>
 </sc-if>
@@ -1359,7 +1359,7 @@ class Component extends DCLogic {
     return !!a && a.gender === 'f';
   }
   gmap() {
-    return this.gm || (this.gm = { words: { 'هتحط': 'هتحطي', 'حطه': 'حطيه', 'وحطه': 'وحطيه', 'ارفع': 'ارفعي', 'نشّف': 'نشّفي', 'لف': 'لفي', 'وخليك': 'وخليكي', 'ثابت': 'ثابتة', 'وابدأ': 'وابدئي', 'تجهز': 'تجهزي', 'هتدخل': 'هتدخلي', 'أنت': 'أنتِ', 'محتاجها': 'محتاجاها', 'اتكلم': 'اتكلمي', 'واكتب': 'واكتبي', 'واسمح': 'واسمحي', 'سيبه': 'سيبيه', 'سيبها': 'سيبيها', 'إنت': 'إنتِ', 'ابحث': 'ابحثي', 'ابدأ': 'ابدئي', 'ابعت': 'ابعتي', 'اتأكد': 'اتأكدي', 'اتفضل': 'اتفضلي', 'احذف': 'احذفي', 'احذفه': 'احذفيه', 'احفظ': 'احفظي', 'اختار': 'اختاري', 'اخترت': 'اخترتي', 'اخرج': 'اخرجي', 'ادخل': 'ادخلي', 'ادفع': 'ادفعي', 'ارجع': 'ارجعي', 'استخدم': 'استخدمي', 'اسمح': 'اسمحي', 'اسمع': 'اسمعي', 'اسمعه': 'اسمعيه', 'اضغط': 'اضغطي', 'اعمل': 'اعملي', 'افتح': 'افتحي', 'اكتب': 'اكتبي', 'اكتبه': 'اكتبيه', 'اكتبها': 'اكتبيها', 'أكد': 'أكدي', 'امسح': 'امسحي', 'امسك': 'امسكي', 'بص': 'بصي', 'وبص': 'وبصي', 'تأكد': 'تأكدي', 'تتعرف': 'تتعرفي', 'تجرب': 'تجربي', 'تحب': 'تحبي', 'تحذف': 'تحذفي', 'تحفظ': 'تحفظي', 'تحفظها': 'تحفظيها', 'تحوّل': 'تحوّلي', 'تحوّله': 'تحوّليه', 'وتحوّله': 'وتحوّليه', 'تختار': 'تختاري', 'تخرج': 'تخرجي', 'تخطى': 'تخطّي', 'تدخل': 'تدخلي', 'تدفع': 'تدفعي', 'تدفعه': 'تدفعيه', 'تدفعها': 'تدفعيها', 'بتدفعها': 'بتدفعيها', 'ترجع': 'ترجعي', 'وترجع': 'وترجعي', 'تستخدم': 'تستخدمي', 'تستخدمه': 'تستخدميه', 'تسجله': 'تسجليه', 'تسمح': 'تسمحي', 'تسمعه': 'تسمعيه', 'فتسمعه': 'فتسمعيه', 'تشارك': 'تشاركي', 'تشوف': 'تشوفي', 'تصوّر': 'تصوّري', 'تصورها': 'تصوريها', 'تضغط': 'تضغطي', 'تضيف': 'تضيفي', 'تضيفه': 'تضيفيه', 'تطلب': 'تطلبي', 'تعدّل': 'تعدّلي', 'تعمل': 'تعملي', 'تغير': 'تغيري', 'تفتح': 'تفتحي', 'تفعّله': 'تفعّليه', 'تقدر': 'تقدري', 'وتقدر': 'وتقدري', 'تقرا': 'تقري', 'تقراه': 'تقريه', 'تقرب': 'تقربي', 'تقصد': 'تقصدي', 'تقفلها': 'تقفليها', 'تقول': 'تقولي', 'تقولش': 'تقوليش', 'تقوله': 'تقوليه', 'تكمّل': 'تكمّلي', 'جاوب': 'جاوبي', 'جرب': 'جربي', 'جرّب': 'جرّبي', 'وجرب': 'وجربي', 'حابب': 'حابة', 'حاول': 'حاولي', 'وحاول': 'وحاولي', 'حرّك': 'حرّكي', 'حط': 'حطي', 'وحط': 'وحطي', 'حطيته': 'حطيتيه', 'خد': 'خدي', 'دوس': 'دوسي', 'دوّر': 'دوّري', 'راجع': 'راجعي', 'راجعه': 'راجعيه', 'شيل': 'شيلي', 'صوّر': 'صوّري', 'ضيف': 'ضيفي', 'ضيفه': 'ضيفيه', 'عايز': 'عايزة', 'قرّب': 'قرّبي', 'قرّبه': 'قرّبيه', 'وقرّبه': 'وقرّبيه', 'قول': 'قولي', 'قولها': 'قوليها', 'كمل': 'كمّلي', 'كمّل': 'كمّلي', 'معاك': 'معاكي', 'بيك': 'بيكي', 'ليك': 'ليكي', 'ميّل': 'ميّلي', 'ثبّت': 'ثبّتي', 'وثبّت': 'وثبّتي', 'هتحوّل': 'هتحوّلي', 'هتحوّله': 'هتحوّليه', 'هتخرج': 'هتخرجي', 'هتدفع': 'هتدفعي', 'هتشوف': 'هتشوفي', 'هتحتاج': 'هتحتاجي', 'وهتحتاج': 'وهتحتاجي', 'خرجت': 'خرجتي', 'ودخلت': 'ودخلتي', 'دخلته': 'دخلتيه', 'صرفت': 'صرفتي', 'عدّيت': 'عدّيتي', 'قلت': 'قلتي', 'فضلت': 'فضلتي', 'بتدور': 'بتدوري', 'بتصرف': 'بتصرفي' }, phrases: [['تكون جاهز', 'تكوني جاهزة'], ['متأكد إنك', 'متأكدة إنك'], ['متأكد؟', 'متأكدة؟'], ['مش محتاج تطلب', 'مش محتاجة تطلبي']] });
+    return this.gm || (this.gm = { words: { 'هتحط': 'هتحطي', 'حطه': 'حطيه', 'وحطه': 'وحطيه', 'ارفع': 'ارفعي', 'نشّف': 'نشّفي', 'لف': 'لفي', 'وخليك': 'وخليكي', 'ثابت': 'ثابتة', 'وابدأ': 'وابدئي', 'تجهز': 'تجهزي', 'هتدخل': 'هتدخلي', 'أنت': 'أنتِ', 'محتاجها': 'محتاجاها', 'اتكلم': 'اتكلمي', 'واكتب': 'واكتبي', 'واسمح': 'واسمحي', 'سيبه': 'سيبيه', 'سيبها': 'سيبيها', 'إنت': 'إنتِ', 'ابحث': 'ابحثي', 'ابدأ': 'ابدئي', 'ابعت': 'ابعتي', 'اتأكد': 'اتأكدي', 'اتفضل': 'اتفضلي', 'احذف': 'احذفي', 'احذفه': 'احذفيه', 'احفظ': 'احفظي', 'اختار': 'اختاري', 'اخترت': 'اخترتي', 'اخرج': 'اخرجي', 'ادخل': 'ادخلي', 'ادفع': 'ادفعي', 'ارجع': 'ارجعي', 'استخدم': 'استخدمي', 'اسمح': 'اسمحي', 'اسمع': 'اسمعي', 'اسمعه': 'اسمعيه', 'اضغط': 'اضغطي', 'اعمل': 'اعملي', 'افتح': 'افتحي', 'اكتب': 'اكتبي', 'اكتبه': 'اكتبيه', 'اكتبها': 'اكتبيها', 'أكد': 'أكدي', 'امسح': 'امسحي', 'امسك': 'امسكي', 'بص': 'بصي', 'وبص': 'وبصي', 'تأكد': 'تأكدي', 'تتعرف': 'تتعرفي', 'تجرب': 'تجربي', 'تحب': 'تحبي', 'تحذف': 'تحذفي', 'تحفظ': 'تحفظي', 'تحفظها': 'تحفظيها', 'تحوّل': 'تحوّلي', 'تحوّله': 'تحوّليه', 'وتحوّله': 'وتحوّليه', 'تختار': 'تختاري', 'تخرج': 'تخرجي', 'تخطى': 'تخطّي', 'تدخل': 'تدخلي', 'تدفع': 'تدفعي', 'تدفعه': 'تدفعيه', 'تدفعها': 'تدفعيها', 'بتدفعها': 'بتدفعيها', 'ترجع': 'ترجعي', 'وترجع': 'وترجعي', 'تستخدم': 'تستخدمي', 'تستخدمه': 'تستخدميه', 'تسجله': 'تسجليه', 'تسمح': 'تسمحي', 'تسمعه': 'تسمعيه', 'فتسمعه': 'فتسمعيه', 'تشارك': 'تشاركي', 'تشوف': 'تشوفي', 'تصوّر': 'تصوّري', 'تصورها': 'تصوريها', 'تضغط': 'تضغطي', 'تضيف': 'تضيفي', 'تضيفه': 'تضيفيه', 'تطلب': 'تطلبي', 'تعدّل': 'تعدّلي', 'تعمل': 'تعملي', 'تغير': 'تغيري', 'تفتح': 'تفتحي', 'تفعّله': 'تفعّليه', 'تقدر': 'تقدري', 'وتقدر': 'وتقدري', 'تقرا': 'تقري', 'تقراه': 'تقريه', 'تقرب': 'تقربي', 'تقصد': 'تقصدي', 'تقفلها': 'تقفليها', 'تقول': 'تقولي', 'تقولش': 'تقوليش', 'تقوله': 'تقوليه', 'تكمّل': 'تكمّلي', 'جاوب': 'جاوبي', 'جرب': 'جربي', 'جرّب': 'جرّبي', 'وجرب': 'وجربي', 'حابب': 'حابة', 'حاول': 'حاولي', 'وحاول': 'وحاولي', 'حرّك': 'حرّكي', 'حط': 'حطي', 'وحط': 'وحطي', 'حطيته': 'حطيتيه', 'خد': 'خدي', 'دوس': 'دوسي', 'دوّر': 'دوّري', 'راجع': 'راجعي', 'راجعه': 'راجعيه', 'شيل': 'شيلي', 'صوّر': 'صوّري', 'ضيف': 'ضيفي', 'ضيفه': 'ضيفيه', 'عايز': 'عايزة', 'قرّب': 'قرّبي', 'قرّبه': 'قرّبيه', 'وقرّبه': 'وقرّبيه', 'قول': 'قولي', 'قولها': 'قوليها', 'كمل': 'كمّلي', 'كمّل': 'كمّلي', 'معاك': 'معاكي', 'بيك': 'بيكي', 'ليك': 'ليكي', 'ميّل': 'ميّلي', 'ثبّت': 'ثبّتي', 'وثبّت': 'وثبّتي', 'هتحوّل': 'هتحوّلي', 'هتحوّله': 'هتحوّليله', 'هتخرج': 'هتخرجي', 'هتدفع': 'هتدفعي', 'هتشوف': 'هتشوفي', 'هتحتاج': 'هتحتاجي', 'وهتحتاج': 'وهتحتاجي', 'خرجت': 'خرجتي', 'ودخلت': 'ودخلتي', 'دخلته': 'دخلتيه', 'صرفت': 'صرفتي', 'عدّيت': 'عدّيتي', 'قلت': 'قلتي', 'فضلت': 'فضلتي', 'بتدور': 'بتدوري', 'بتصرف': 'بتصرفي' }, phrases: [['تكون جاهز', 'تكوني جاهزة'], ['متأكد إنك', 'متأكدة إنك'], ['متأكد؟', 'متأكدة؟'], ['مش محتاج تطلب', 'مش محتاجة تطلبي']] });
   }
   // Text inside «» is a command said to the app, so it is left as it is
   say(text) {
@@ -1544,7 +1544,7 @@ class Component extends DCLogic {
     return true;
   }
   spendCard() {
-    const a = this.acc(), demo = a && a.phone === '01012345678';
+    const a = this.acc(), demo = a && a.phone === '01012345678' && a.payees !== false;
     const done = this.hist().filter(h => h.status === 'done' && h.type !== 'in');
     const tr = done.filter(h => h.type === 'out').reduce((n, h) => n + h.amount, 0), bl = done.filter(h => h.type === 'bill').reduce((n, h) => n + h.amount, 0), tot = tr + bl;
     const TR = 'M8 3 4 7l4 4M4 7h16M16 21l4-4-4-4M20 17H4', BL = 'M6 2h12v20l-3-2-3 2-3-2-3 2zM9 7h6M9 11h6';
@@ -1839,7 +1839,7 @@ class Component extends DCLogic {
   pickGender(g) { this.setState({ gender: g }); this.go('C6'); }
   finishSignup(head) {
     const st = this.state, p = st.phone, full = st.name.trim() || 'محمد أحمد';
-    const acc = { name: full.split(' ')[0], fullName: full, phone: p, gender: st.gender, auth: st.auth, passcode: st.newPass, pin: st.newPin, headphone: head, balance: 10000, payees: false, history: [], held: [] };
+    const acc = { name: full.split(' ')[0], fullName: full, phone: p, gender: st.gender, auth: st.auth, passcode: st.newPass, pin: st.newPin, headphone: head, balance: 0, payees: false, history: [], held: [], hist: [], plist: [], saved: [] };
     this.setStore(s => { s.accounts[p] = acc; return s; });
     this.loginOk(p);
   }
@@ -2258,7 +2258,7 @@ class Component extends DCLogic {
   pickScenario(n) {
     this.clearTimers(); this.hush(); this.stopRec();
     const st = this.seed(n); this.save(st);
-    this.setState({ store: st, session: null, phone: '', name: '', newPass: '', voiceOn: true, sheet: null, toast: null, screen: 'intro', introKey: this.state.introKey + 1 });
+    this.setState({ store: st, session: null, phone: '', name: '', newPass: '', newPin: '', pin: '', otp: '', gender: 'm', auth: 'finger', passTries: 0, fingerTries: 0, rTries: 0, passErr: '', fieldErr: '', voiceMsg: '', trTo: null, trOnce: null, trAmt: '', trToErr: '', trAmtErr: '', blCat: null, blCo: null, blNum: '', blErr: '', hsQ: '', hsF: 'all', hsSum: false, hsSaved: false, pyQ: '', supText: '', ear: null, sure: null, voiceOn: true, sheet: null, toast: null, screen: 'intro', introKey: this.state.introKey + 1 });
   }
   dots() {
     const ph = this.state.introPhase, CELLS = [[1, 2, 3, 4, 6], [2, 4, 5, 6], [2, 3, 4, 5]], POS = { 1: [0, 0], 2: [0, 1], 3: [0, 2], 4: [1, 0], 5: [1, 1], 6: [1, 2] };
@@ -2466,7 +2466,7 @@ class Component extends DCLogic {
     const st = this.state, sc = st.screen, a = this.acc() || { balance: 0 }, p = this.payee(st.trTo), amt = Number(st.trAmt || 0);
     if (st.appMsg) return st.appMsg;
     if (sc === 'tr') return this.myPayees().length ? 'تحويل الأموال. اختار المستفيد واكتب المبلغ، أو اضغط «اتكلم بدل الكتابة».' : 'تحويل الأموال. لسه مفيش مستفيدين في حسابك. ضيف مستفيد جديد الأول.';
-    if (sc === 'trList') return 'المستفيدين. ' + this.myPayees().length + ' مستفيدين. اختار اللي هتحوّله.';
+    if (sc === 'trList') return this.myPayees().length ? 'المستفيدين. ' + this.nOf(this.myPayees().length, 'مستفيد') + '. اختار اللي هتحوّله.' : 'لسه مفيش مستفيدين في حسابك. ضيف مستفيد جديد الأول.';
     if (sc === 'trVoice') return 'تحوّل لمين؟';
     if (sc === 'trReview' && p) return 'هتحوّل ' + this.money(amt) + ' ل' + p.name + '، ' + p.method + ' المنتهي بـ' + p.last4 + '. رصيدك بعد التحويل ' + this.money(a.balance - amt) + '. تأكد التحويل؟';
     if (sc === 'trPin') return 'من فضلك أدخل الرقم السري لتأكيد التحويل.';
@@ -2607,7 +2607,7 @@ class Component extends DCLogic {
     const rowsTx = [{ k: 'المستلم', v: h0.to || '' }, { k: 'طريقة الاستلام', v: h0.method || '' }, { k: 'الحساب', v: 'ينتهي بـ ' + (h0.last4 || '') }, { k: 'رقم العملية', v: h0.ref || '' }, { k: 'التاريخ', v: h0.at || '' }, { k: 'رصيدك بعد العملية', v: this.num(h0.after) + ' جنيه' }];
     const titles = { tr: 'تحويل الأموال', trList: 'تحويل الأموال', trVoice: 'تحويل الأموال', trReview: 'تحويل الأموال', trPin: 'تحويل الأموال', trBusy: 'تحويل الأموال', trDone: 'تحويل الأموال', trTx: 'تفاصيل العملية', bal: 'رصيدك', balDetails: 'تفاصيل الرصيد' };
     const ok = st.trRes === 'ok';
-    const vchips = st.vstep === 'amt' ? ['500', '100 جنيه', '25,000', 'إلغاء'] : P.slice(0, 2).map(x => x.short || x.nick).concat(['محمد', 'حد مش موجود', 'إلغاء']);
+    const vchips = st.vstep === 'amt' ? ['500', '100 جنيه', '25,000', 'إلغاء'] : P.slice(0, 2).map(x => x.short || x.nick).concat(P.length ? ['محمد', 'حد مش موجود', 'إلغاء'] : ['إلغاء']);
     return {
       hasBack: sc !== 'trBusy' && sc !== 'blBusy', back: () => this.appBack(), title: v3.on ? v3.title : (titles[sc] || ''), titleSize: v3.on ? v3.titleSize : isBal ? 19 : 18, homeIcon: false,
       tHead: v3.on ? v3.tHead : isTr, bHead: isBal, stopVoice: () => { this.hush(); this.vibrate('اهتزاز · الصوت وقف'); }, replay: () => this.enterApp(),
@@ -2905,7 +2905,7 @@ class Component extends DCLogic {
       blk.push(row('فتح إعدادات إمكانية الوصول', '', I.gear, () => this.toast('إعدادات الموبايل مش متاحة دلوقتي', 'bottom'), { chev: false, h: 52, fs: 14.5 }));
       blk.push(LB('صيغة المخاطبة')); blk.push(seg('صيغة المخاطبة', [['m', 'مذكر'], ['f', 'مؤنث']], a.gender || 'm', g => this.setGender(g)));
       blk.push(tog('الاهتزاز', 'عند بداية ونهاية الاستماع، والتصوير', I.vibe, S.vibe, () => this.setSett('vibe', !S.vibe)));
-      blk.push(tog('التنقل الاحتياطي', 'لمسة تقول اسم الزرار، ولمستين يفتحه. بيقف لوحده مع قارئ الشاشة.', I.hand, S.fallback, () => this.setSett('fallback', !S.fallback)));
+      blk.push(tog('التنقل الاحتياطي', 'لمسة: اسم الزرار بيتقال. لمستين: الزرار بيفتح. بيقف لوحده مع قارئ الشاشة.', I.hand, S.fallback, () => this.setSett('fallback', !S.fallback)));
       blk.push(row('شرح الإيماءات', '', '', () => this.go('stArt', { artId: 'gestures' }), { h: 52, fs: 14.5 }));
       o.bar = false;
     }
@@ -3102,14 +3102,14 @@ class Component extends DCLogic {
   listRetry(sc) { if (this.listErr(sc)) { this.vibrate('اهتزازتين · لسه فيه مشكلة', [60, 80, 60]); const m = 'لسه فيه مشكلة. حاول مرة تانية بعد شوية.'; this.speak(m); this.toast(m, 'bottom'); return; } this.enterApp(); }
   // scenarios
   seed5(n, m) {
-    if (n === 3) return { scenario: 3, accounts: { '01012345678': Object.assign(m, { balance: 300 }) }, deviceUser: '01012345678', firstRun: false };
+    if (n === 3) return { scenario: 3, accounts: { '01012345678': Object.assign(m, { balance: 300, histPlus: [{ ref: 'SP-10245', type: 'out', title: 'منى إبراهيم سعيد', toId: 4, day: 'النهارده', time: '9:30 ص', amount: 9700, status: 'done', before: 10000, after: 300, req: '482 913' }] }) }, deviceUser: '01012345678', firstRun: false, nextRef: 10246 };
     if (n === 4) {
       const base = [
-        { ref: 'SP-10242', type: 'out', title: 'محمد أحمد علي', toId: 5, day: 'النهارده', time: '10:30 ص', amount: 500, status: 'pending', hold: 'pending', before: 10000, after: 9500, req: '482 913' },
-        { ref: 'SP-10241', type: 'bill', cat: 'elec', title: 'كهربا البيت', co: 'كهرباء جنوب القاهرة', num: '123456789', day: 'النهارده', time: '10:05 ص', amount: 350, status: 'pending', hold: 'review', before: 9500, after: 9150, req: '482 877', payer: 'محمد أحمد علي' }
+        { ref: 'SP-10246', type: 'bill', cat: 'elec', title: 'كهربا البيت', co: 'كهرباء جنوب القاهرة', num: '123456789', day: 'النهارده', time: '9:31 ص', amount: 450, status: 'pending', hold: 'review', before: 9500, after: 9050, req: '482 914', payer: 'محمد أحمد علي' },
+        { ref: 'SP-10245', type: 'out', title: 'محمد أحمد علي', toId: 1, day: 'النهارده', time: '9:20 ص', amount: 500, status: 'pending', hold: 'pending', before: 10000, after: 9500, req: '482 913' }
       ];
-      m.balance = 9150; m.histPlus = base; m.held = [{ ref: 'SP-10242', kind: 'out', hold: 'pending', title: 'تحويل لمحمد أحمد علي', to: 'محمد أحمد علي', status: 'قيد التأكيد', amount: 500 }, { ref: 'SP-10241', kind: 'bill', key: 'كهرباء جنوب القاهرة|123456789', hold: 'review', title: 'دفع فاتورة كهربا', to: 'كهرباء جنوب القاهرة', status: 'موقوف للمراجعة', amount: 350 }];
-      return { scenario: 4, accounts: { '01012345678': m }, deviceUser: '01012345678', firstRun: false, nextRef: 10245 };
+      m.balance = 9050; m.histPlus = base; m.held = [{ ref: 'SP-10246', kind: 'bill', key: 'كهرباء جنوب القاهرة|123456789', hold: 'review', title: 'دفع فاتورة كهربا', to: 'كهرباء جنوب القاهرة', status: 'موقوف للمراجعة', amount: 450 }, { ref: 'SP-10245', kind: 'out', hold: 'pending', title: 'تحويل لمحمد أحمد علي', to: 'محمد أحمد علي', status: 'قيد التأكيد', amount: 500 }];
+      return { scenario: 4, accounts: { '01012345678': m }, deviceUser: '01012345678', firstRun: false, nextRef: 10247 };
     }
     if (n === 5) { const a = { name: 'سلمى', fullName: 'سلمى حسن', phone: '01098765432', gender: 'f', auth: 'finger', passcode: '135792', pin: '2468', headphone: 'no', balance: 0, payees: false, history: [], held: [], hist: [], plist: [], saved: [] }; return { scenario: 5, accounts: { '01098765432': a }, deviceUser: '01098765432', firstRun: false }; }
     if (n === 6) return { scenario: 6, accounts: { '01012345678': m }, deviceUser: '01012345678', firstRun: false, micAllowed: false, sim: { net: 'off', svc: 'ok', next: 'ok', bal: 'ok' } };
@@ -3246,7 +3246,7 @@ class Component extends DCLogic {
   }
   post5(o, b) {
     const st = this.state, sc = st.screen, s = this.sim();
-    if (sc === 'hs' && s.net === 'off' && st.hsSaved) { b.banner = 'دي آخر معاملات محفوظة عندك، وآخر تحديث كان 29 نوفمبر الساعة 10:30 الصبح. ممكن يكون فيه معاملات أحدث.'; b.bnBg = '#FFF6D8'; b.bnBd = '#F5D27E'; b.bnFg = '#6B4E00'; }
+    if (sc === 'hs' && s.net === 'off' && st.hsSaved) { b.banner = 'دي آخر معاملات محفوظة عندك، وآخر تحديث كان 13 ديسمبر الساعة 10:30 الصبح. ممكن يكون فيه معاملات أحدث.'; b.bnBg = '#FFF6D8'; b.bnBd = '#F5D27E'; b.bnFg = '#6B4E00'; }
     if (sc === 'py' && s.net === 'off') { b.banner = 'دي آخر قائمة محفوظة عندك، من 13 ديسمبر 2026 الساعة 10:30 الصبح.'; b.bnBg = '#FFF6D8'; b.bnBd = '#F5D27E'; b.bnFg = '#6B4E00'; }
     if (sc === 'hs' && b.groups && !st.hsQ && (st.hsF || 'all') === 'all') {
       const open = ['قيد التأكيد', 'موقوف للمراجعة', 'محفوظ على الموبايل'], pend = [];
@@ -3258,7 +3258,7 @@ class Component extends DCLogic {
       const h = this.hist().find(x => x.ref === st.hsRef);
       if (h && h.status === 'pending') {
         const tl = (t, k) => ({ t: t, ok: k === 'ok', w: k === 'off' ? 400 : 600, c: k === 'off' ? '#5F6B74' : '#1B475D', bg: k === 'ok' ? '#3F8F5B' : k === 'now' ? '#F5D27E' : '#fff', bd: k === 'ok' ? '#3F8F5B' : k === 'now' ? '#E3BC5C' : '#C9D2D8' });
-        const m = { offline: ['هيتبعت أول ما الإنترنت يرجع، والمبلغ رجع لك لحد ما تتبعت.', 'محفوظ على الموبايل', 'هيتبعت لما الإنترنت يرجع'], review: ['العملية موقوفة للمراجعة، باقي 20 دقيقة. المبلغ محجوز ومش مخصوم.', 'موقوف للمراجعة', 'النتيجة'], delay: ['العملية موقوفة للمراجعة، باقي 30 دقيقة. المبلغ محجوز ومش مخصوم.', 'موقوف للمراجعة', 'النتيجة'], verifyWait: ['العملية مستنية تتأكد إنه إنت. المبلغ محجوز ومش مخصوم.', 'مستني التحقق', 'النتيجة'], pending: ['المبلغ محجوز مؤقتًا ومش مخصوم، لحد ما نتأكد من النتيجة.', 'مستنيين التأكيد', 'النتيجة'] }[h.hold] || ['المبلغ محجوز مؤقتًا ومش مخصوم، لحد ما نتأكد من النتيجة.', 'مستنيين التأكيد', 'النتيجة'];
+        const m = { offline: ['هيتبعت أول ما الإنترنت يرجع، والمبلغ محجوز لحد ما تتبعت.', 'محفوظ على الموبايل', 'هيتبعت لما الإنترنت يرجع'], review: [h.type === 'bill' ? 'العملية موقوفة للمراجعة، باقي ' + (30 - Math.max(0, 41 - Number(h.time.slice(2, 4)))) + ' دقيقة. المبلغ محجوز ومش مخصوم.' : 'العملية موقوفة للمراجعة. المبلغ محجوز ومش مخصوم.', 'موقوف للمراجعة', 'النتيجة'], delay: ['العملية موقوفة للمراجعة، باقي 30 دقيقة. المبلغ محجوز ومش مخصوم.', 'موقوف للمراجعة', 'النتيجة'], verifyWait: ['العملية مستنية تتأكد إنه إنت. المبلغ محجوز ومش مخصوم.', 'مستني التحقق', 'النتيجة'], pending: ['المبلغ محجوز مؤقتًا ومش مخصوم، لحد ما نتأكد من النتيجة.', 'مستنيين التأكيد', 'النتيجة'] }[h.hold] || ['المبلغ محجوز مؤقتًا ومش مخصوم، لحد ما نتأكد من النتيجة.', 'مستنيين التأكيد', 'النتيجة'];
         const pl = { pending: ['قيد التأكيد', '#F5D27E', '#1B475D'], review: ['موقوف للمراجعة', '#F5D27E', '#1B475D'], offline: ['محفوظ على الموبايل', '#F7E6AF', '#1B475D'] }[this.holdPill(h)];
         b.pill = pl[0]; b.pillBg = pl[1]; b.pillFg = pl[2];
         b.msg = m[0]; b.msgBg = '#FFF6D8'; b.msgBd = '#F5D27E'; b.msgFg = '#6B4E00'; b.msgPath = 'M12 7v5l3 2';
@@ -3277,7 +3277,7 @@ class Component extends DCLogic {
     if (sh === 'rcCall') return { title: 'مكالمة تحقق', body: 'بنتصل بيك على رقمك المسجل عشان نتأكد إنه إنت.', icPath: I.phone, btns: [B('إلغاء', 'bs', () => this.setState({ sheet: null }))] };
     if (sh === 'trCall') return { title: 'مكالمة تحقق', body: 'بنتصل بيك على رقمك المسجل عشان نتأكد إنه إنت.', icPath: I.phone, btns: [B('إلغاء', 'bs', () => this.setState({ sheet: null }))] };
     if (sh === 'trOtp') return { title: 'كود التأكيد', body: 'هنتأكد بكود بيوصلك في رسالة. الكود من الرسايل: 482 913', icPath: I.lock, input: true, inLabel: 'الكود، 6 أرقام', btns: [B('تأكيد الكود', 'bp', () => { if (this.digits(st.sheetIn || '') === '482913') return this.verifyOk(); this.vibrate('اهتزازتين · الكود غلط', [60, 80, 60]); this.speak('الكود مش صح. جرّب تاني.'); this.toast('الكود مش صح. جرّب تاني.', 'top'); }), B('إلغاء', 'bs', () => this.setState({ sheet: null }))] };
-    if (sh === 'blAsk') { const bi = this.billInfo(); return { title: 'الفاتورة دي باسم ' + bi.name + '. حد طلب منك تدفعها؟', body: 'بيظهر لو الاسم مش اسمك وأول مرة تدفع رقم الاشتراك ده.', icPath: I.shield, btns: [B('لأ', 'bp', () => this.go('blPin', { blPin: '', blPinErr: '' })), B('أيوه', 'bs', () => this.go('blStop', { blStop: 'fraud' }))] }; }
+    if (sh === 'blAsk') { const bi = this.billInfo(); return { title: 'الفاتورة دي باسم ' + bi.name + '. حد طلب منك تدفعها؟', body: 'سؤال أمان عشان نحميك. لو حد اتصل بيك أو بعتلك رسالة وطلب منك تدفع، قول «أيوه».', icPath: I.shield, btns: [B('لأ', 'bp', () => this.go('blPin', { blPin: '', blPinErr: '' })), B('أيوه', 'bs', () => this.go('blStop', { blStop: 'fraud' }))] }; }
     if (sh === 'blFinger') return { title: 'أكد ببصمة الصباع', body: '', icPath: I.finger, btns: [B('تأكيد بالبصمة', 'bp', () => { this.vibrate('اهتزاز خفيف · البصمة اتعرفت'); this.go('blPin', { blPin: '', blPinErr: '' }); }), B('إلغاء الدفع', 'bs', () => this.billCancel())] };
     return null;
   }
@@ -3294,19 +3294,19 @@ class Component extends DCLogic {
   billCats() { return { elec: { label: 'الكهربا', bill: 'فاتورة كهربا', cos: ['كهرباء جنوب القاهرة', 'كهرباء شمال القاهرة', 'كهرباء الإسكندرية'] }, water: { label: 'المياه', bill: 'فاتورة مياه', cos: ['مياه القاهرة', 'مياه الجيزة', 'مياه الإسكندرية'] }, gas: { label: 'الغاز', bill: 'فاتورة غاز', cos: ['تاون جاس', 'غاز مصر', 'بتروتريد'] }, net: { label: 'الإنترنت والتليفون', bill: 'فاتورة إنترنت', cos: ['WE', 'فودافون', 'أورنج', 'اتصالات'] } }; }
   billDir() { return { 'كهرباء جنوب القاهرة|123456789': { amount: 450, name: 'محمد أحمد علي', period: 'شهر نوفمبر', due: '20 ديسمبر' }, 'مياه القاهرة|456120987': { amount: 120, name: 'سارة محمود حسن', period: 'شهر نوفمبر', due: '22 ديسمبر' }, 'تاون جاس|987654321': { amount: 90, name: 'محمد أحمد علي', period: 'شهر نوفمبر', due: '25 ديسمبر' }, 'WE|0223456789': { amount: 280, name: 'محمد أحمد علي', period: 'شهر ديسمبر', due: '28 ديسمبر' } }; }
   grp3(n) { const d = String(n || ''); return d.replace(/(\d{3})(?=\d)/g, '$1 '); }
-  saved() { const a = this.acc(); if (!a) return []; if (a.saved) return a.saved; return a.phone === '01012345678' ? [{ label: 'كهربا البيت', cat: 'elec', co: 'كهرباء جنوب القاهرة', num: '123456789' }, { label: 'ميه شقة ماما', cat: 'water', co: 'مياه القاهرة', num: '456120987' }] : []; }
+  saved() { const a = this.acc(); if (!a) return []; if (a.saved) return a.saved; return a.phone === '01012345678' && a.payees !== false ? [{ label: 'كهربا البيت', cat: 'elec', co: 'كهرباء جنوب القاهرة', num: '123456789' }, { label: 'ميه شقة ماما', cat: 'water', co: 'مياه القاهرة', num: '456120987' }] : []; }
   hist() {
     const a = this.acc(); if (!a) return [];
     if (a.hist) return a.hist;
-    if (a.phone !== '01012345678') return [];
+    if (a.phone !== '01012345678' || a.payees === false) return [];
     return (a.histPlus || []).concat([
       { ref: 'SP-10244', type: 'in', title: 'محمد أحمد علي', day: 'النهارده', time: '9:12 ص', amount: 500, status: 'done', before: 9500, after: 10000, req: '481 207' },
-      { ref: 'SP-10243', type: 'bill', cat: 'elec', title: 'كهربا البيت', co: 'كهرباء جنوب القاهرة', num: '123456789', day: 'النهارده', time: '8:40 ص', amount: 350, status: 'done', before: 9850, after: 9500, req: '480 911' },
+      { ref: 'SP-10243', type: 'bill', cat: 'elec', title: 'فاتورة كهربا', co: 'كهرباء شمال القاهرة', num: '245678901', day: 'النهارده', time: '8:40 ص', amount: 350, status: 'done', before: 9850, after: 9500, req: '480 911' },
       { ref: 'SP-10240', type: 'out', title: 'محمد علي حسن', day: 'إمبارح', time: '6:20 م', amount: 500, status: 'done', before: 10350, after: 9850, req: '476 330' },
       { ref: 'SP-10239', type: 'bill', cat: 'gas', title: 'فاتورة غاز', co: 'تاون جاس', num: '987654321', day: 'إمبارح', time: '3:00 م', amount: 90, status: 'failed', before: 10350, after: 10350, req: '475 018', why: 'رقم المستفيد مش مسجل على الخدمة. المبلغ مش مخصوم.' },
       { ref: 'SP-10238', type: 'out', title: 'منى السيد', day: 'إمبارح', time: '11:15 ص', amount: 150, status: 'cancel', before: 10350, after: 10350, req: '474 502' },
-      { ref: 'SP-10231', type: 'bill', cat: 'water', title: 'مية البيت', co: 'مياه القاهرة', num: '456120987', day: '27 نوفمبر', time: '4:45 م', amount: 120, status: 'done', before: 10470, after: 10350, req: '461 114' },
-      { ref: 'SP-10230', type: 'in', title: 'أحمد حسن', day: '27 نوفمبر', time: '1:30 م', amount: 1000, status: 'done', before: 9470, after: 10470, req: '460 870' }
+      { ref: 'SP-10231', type: 'bill', cat: 'water', title: 'فاتورة مياه', co: 'مياه الجيزة', num: '367812450', day: '7 ديسمبر', time: '4:45 م', amount: 120, status: 'done', before: 10470, after: 10350, req: '461 114' },
+      { ref: 'SP-10230', type: 'in', title: 'أحمد حسن', day: '7 ديسمبر', time: '1:30 م', amount: 1000, status: 'done', before: 9470, after: 10470, req: '460 870' }
     ]);
   }
   mut(fn) { const a = this.acc(); if (!a) return; const cur = { hist: this.hist(), saved: this.saved(), plist: this.myPayees() }; this.setStore(s => { const x = s.accounts[a.phone]; x.hist = JSON.parse(JSON.stringify(cur.hist)); x.saved = JSON.parse(JSON.stringify(cur.saved)); x.plist = JSON.parse(JSON.stringify(cur.plist)); fn(x, s); return s; }); }
@@ -3325,6 +3325,8 @@ class Component extends DCLogic {
     if (this.sim().net === 'off') { this.vibrate('اهتزازتين · مفيش إنترنت', [60, 80, 60]); return this.go('blNone', { blNone: 'net' }); }
     if (!b) return this.go('blNone', { blNone: 'none' });
     if ((a.paidBills || []).indexOf(key) >= 0) return this.go('blNone', { blNone: 'paid' });
+    const wait = (a.held || []).find(h => h.kind === 'bill' && h.key === key);
+    if (wait) return this.go('hsTx', { hsRef: wait.ref });
     this.go('blReview', { blKey: key });
   }
   billInfo() {
@@ -3365,7 +3367,9 @@ class Component extends DCLogic {
     const st = this.state, q = this.norm(st.hsQ || ''), f = st.hsF || 'all';
     return this.hist().filter(h => (f === 'all' || (f === 'done' && h.status === 'done') || (f === 'failed' && (h.status === 'failed' || h.status === 'cancel')) || (f === 'pending' && h.status === 'pending')) && (!q || this.norm(h.title + ' ' + (h.co || '') + ' ' + h.amount).indexOf(q) >= 0));
   }
-  hsLine(h) { const k = h.type === 'in' ? 'تحويل وارد من ' : h.type === 'out' ? 'تحويل صادر لـ' : 'دفع '; const st = { done: 'تم بنجاح', failed: 'لم يتم', cancel: 'ملغي', pending: 'قيد التأكيد' }[h.status]; return k + h.title + '، ' + this.money(h.amount) + '، ' + h.day + ' ' + h.time + '، ' + st + '.'; }
+  // 1, 2, 3-10 and 11+ are said differently
+  nOf(n, w) { const f = w === 'عملية' ? ['عملية واحدة', 'عمليتين', 'عمليات'] : ['مستفيد واحد', 'مستفيدين اتنين', 'مستفيدين']; return n === 1 ? f[0] : n === 2 ? f[1] : n + ' ' + (n < 11 ? f[2] : w); }
+  hsLine(h) { const k = h.type === 'in' ? 'تحويل وارد من ' : h.type === 'out' ? 'تحويل صادر لـ' : 'دفع '; const st = { done: 'تم بنجاح', failed: 'لم يتم', cancel: 'ملغي', pending: { review: 'موقوف للمراجعة', offline: 'محفوظ على الموبايل' }[this.holdPill(h)] || 'قيد التأكيد' }[h.status]; return k + h.title + '، ' + this.money(h.amount) + '، ' + h.day + ' ' + h.time + '، ' + st + '.'; }
   hsReadAll() {
     const it = this.hsItems(); if (!it.length) return this.speak('مفيش عمليات.');
     let i = 0; const next = () => { if (i >= it.length || this.state.screen !== 'hs') return; const h = it[i++]; this.setState({ hsReading: h.ref }); this.speak((i) + ' من ' + it.length + '. ' + this.hsLine(h), () => this.later(300, next)); };
@@ -3433,9 +3437,9 @@ class Component extends DCLogic {
     if (sc === 'blTx') return 'تفاصيل العملية رقم ' + st.blRef + '.';
     if (sc === 'blNone') return st.blNone === 'net' ? 'مقدرناش نجيب الفاتورة. تأكد من اتصال الإنترنت وحاول تاني. مفيش أي مبلغ اتخصم من رصيدك.' : st.blNone === 'paid' ? 'الفاتورة دي مدفوعة. فاتورة الشهر ده اتدفعت قبل كده، ومش محتاج تدفعها تاني.' : 'مفيش فاتورة بالرقم ده. ملقيناش فاتورة لرقم الاشتراك ' + this.grp3(st.blNum) + '. اتأكد من الرقم أو من نوع الفاتورة.';
     if (sc === 'blMine') return 'فواتيري. ' + this.saved().length + ' من 10 فواتير محفوظة.';
-    if (sc === 'hs') { const it = this.hsItems(); if (!this.hist().length) return 'لسه مفيش معاملات عندك.'; if (!it.length) return 'ملقيناش معاملات مطابقة لبحثك.'; if (st.hsSum && !st.hsQ) { const all = this.hist(), out = all.filter(h => h.status === 'done' && h.type !== 'in').reduce((t, h) => t + h.amount, 0), inc = all.filter(h => h.status === 'done' && h.type === 'in').reduce((t, h) => t + h.amount, 0); return 'ملخص الشهر ده. صرفت ' + this.money(out) + '، ووصلك ' + this.money(inc) + '.' + (out ? (all.filter(h => h.status === 'done' && h.type === 'out').reduce((t, h) => t + h.amount, 0) * 2 >= out ? ' أكثر صرفك على التحويلات.' : ' أكثر صرفك على الفواتير.') : ''); } return st.hsQ ? 'بقى فيه ' + it.length + ' عمليات.' : 'سجل المعاملات. عندك ' + this.hist().length + ' عمليات.'; }
+    if (sc === 'hs') { const it = this.hsItems(); if (!this.hist().length) return 'لسه مفيش معاملات عندك.'; if (!it.length) return 'ملقيناش معاملات مطابقة لبحثك.'; if (st.hsSum && !st.hsQ) { const all = this.hist(), out = all.filter(h => h.status === 'done' && h.type !== 'in').reduce((t, h) => t + h.amount, 0), inc = all.filter(h => h.status === 'done' && h.type === 'in').reduce((t, h) => t + h.amount, 0); return 'ملخص الشهر ده. صرفت ' + this.money(out) + '، ووصلك ' + this.money(inc) + '.' + (out ? (all.filter(h => h.status === 'done' && h.type === 'out').reduce((t, h) => t + h.amount, 0) * 2 >= out ? ' أكثر صرفك على التحويلات.' : ' أكثر صرفك على الفواتير.') : ''); } return st.hsQ ? 'بقى فيه ' + this.nOf(it.length, 'عملية') + '.' : 'سجل المعاملات. عندك ' + this.nOf(this.hist().length, 'عملية') + '.'; }
     if (sc === 'hsTx') { const h = this.hist().find(x => x.ref === st.hsRef); return h ? this.hsLine(h) : ''; }
-    if (sc === 'py') { const P = this.myPayees(); return P.length ? 'المستفيدين. عندك ' + P.length + ' مستفيدين.' : 'لسه مفيش مستفيدين محفوظين عندك. تحب تضيف مستفيد جديد؟'; }
+    if (sc === 'py') { const P = this.myPayees(); return P.length ? 'المستفيدين. عندك ' + this.nOf(P.length, 'مستفيد') + '.' : 'لسه مفيش مستفيدين محفوظين عندك. تحب تضيف مستفيد جديد؟'; }
     if (sc === 'pyD') { const p = this.payee(st.pyId); return p ? (p.nick !== p.name ? p.nick + '، ' : '') + p.name + '، ' + p.method + ' ينتهي بـ' + p.last4 + '.' : ''; }
     if (sc === 'pyAdd' && st.addOnce) { const f = st.addFound; return st.addErr || ({ 1: 'تحويل لمحل أو رقم جديد، الخطوة 1 من 2. اختار نوع الحساب واكتب رقمه. مش هيتحفظ في المستفيدين.', 2: f ? 'الحساب ده باسم ' + f.name + '. هل ده اللي عايز تحوّله؟ مش هيتحفظ في المستفيدين.' : '' })[st.addStep]; }
     if (sc === 'pyAdd') { const f = st.addFound; return st.addErr || ({ 1: 'إضافة مستفيد، الخطوة 1 من 4. اختار نوع الحساب واكتب رقمه، باللمس أو بالصوت.', 2: f ? 'الحساب ده باسم ' + f.name + '. هل ده الشخص اللي عايز تضيفه؟' : '', 3: 'اكتب اسم مختصر ليه، زي «محمد أخويا»، أو دوس تخطى.', 4: 'اكتب الرقم السري علشان نضيفه.' })[st.addStep]; }
@@ -3602,7 +3606,7 @@ class Component extends DCLogic {
       else {
         b.search = true; b.filterBtn = true; b.searchPh = 'بحث في المعاملات'; b.q = st.hsQ || ''; b.hasQ = !!st.hsQ; b.onQ = e => this.setState({ hsQ: e.target.value }); b.clearQ = () => this.setState({ hsQ: '' }); b.micQ = () => { this.speak('قول اللي بتدور عليه، زي «محمد» أو «فواتير».'); this.startRec(false); };
         b.chipsOn = true; b.chips = [['all', 'الكل'], ['pending', 'قيد التأكيد'], ['done', 'تم بنجاح'], ['failed', 'لم يتم']].map(c => { const on = (st.hsF || 'all') === c[0]; return { label: c[1], on: on, bg: on ? '#1B475D' : '#fff', bd: on ? '#1B475D' : '#D5DCE0', fg: on ? '#fff' : '#1B475D', pick: () => { this.setState({ hsF: c[0] }); this.speak(c[1]); } }; });
-        if (st.hsQ || st.hsF !== 'all') { b.note = 'بقى فيه ' + it.length + ' عمليات'; b.noteLink = 'مسح الكل'; b.noteGo = () => this.setState({ hsQ: '', hsF: 'all' }); }
+        if (st.hsQ || st.hsF !== 'all') { b.note = 'بقى فيه ' + this.nOf(it.length, 'عملية'); b.noteLink = 'مسح الكل'; b.noteGo = () => this.setState({ hsQ: '', hsF: 'all' }); }
         b.readBtn = 'اسمع العمليات واحدة واحدة'; b.readAll = () => this.hsReadAll();
         if (!st.hsQ && st.hsF === 'all') {
           b.summary = true; b.sumOpen = !!st.hsSum; b.sumBtn = st.hsSum ? 'إخفاء' : 'أظهر'; b.sumAria = (st.hsSum ? 'إخفاء' : 'أظهر') + ' ملخص الشهر'; b.toggleSum = () => this.hsSumFlip();
