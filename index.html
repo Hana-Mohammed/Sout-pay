@@ -554,7 +554,7 @@ body.compact.panel #app aside{display:flex!important}
 <div style="display: flex; align-items: center; gap: 8px">
 <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#1B475D" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"></path></svg>
 <span style="flex: 1; font-size: 14px; font-weight: 700; color: #1B475D">ملخص نوفمبر</span>
-<button onClick="{{b3.toggleSum}}" style="height: 48px; padding: 0 12px; border-radius: 16px; border: 0; background: #EEF2F3; font-size: 14px; font-weight: 600; color: #1B475D">{{b3.sumBtn}}</button>
+<button onClick="{{b3.toggleSum}}" aria-label="{{b3.sumAria}}" style="height: 48px; padding: 0 12px; border-radius: 16px; border: 0; background: #EEF2F3; font-size: 14px; font-weight: 600; color: #1B475D">{{b3.sumBtn}}</button>
 </div>
 <sc-if value="{{b3.sumOpen}}" hint-placeholder-val="{{false}}">
 <div style="margin-top: 12px; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px">
@@ -2116,12 +2116,15 @@ class Component extends DCLogic {
     const btns = this.earButtons(), hit = this.matchButton(t, btns);
     if (hit) {
       if (/^(رجوع|التالي|ايوه|لا|تاكيد|اكد|الغاء|كمل|تمام|اقرا|اعاده|الرئيسيه)/.test(this.norm(hit.label))) return this.press(hit.label);
+      if (sc === 'cuCam') clearTimeout(this.cuAuto);
       this.setState({ ear: { opts: ['أيوه', 'لأ'], ask: hit.label } });
       this.quiet('إنت قلت: ' + hit.label + '. صح؟ قول: أيوه، أو لأ.');
       return this.later(3200, () => { if (this.state.ear) this.startRec(false); });
     }
     // on a secret number screen nothing that was heard is written or repeated
     if (this.isSecret(sc) && !this.state.sheet) { this.quiet('الأرقام دي بتتكتب على لوحة الأرقام بس.'); return this.planEar(2800); }
+    // on a page with a search box these are commands, not words to search for
+    if (!this.state.sheet && ((sc === 'hs' && /^(دور علي|وريني|ابحث عن|ملخص|مسح)/.test(n)) || (sc === 'py' && /^(ضيف|اضاف)/.test(n)))) { this.utter(t); return this.planEar(4000); }
     const f = this.earRoot().querySelector('input');
     if (f) {
       const digits = this.digits(t), v = digits && /numeric|tel|decimal/.test(f.inputMode + f.type) ? digits : String(t).trim();
@@ -2970,7 +2973,7 @@ class Component extends DCLogic {
     if (sh === 'stFinger') return { title: 'تحقق إضافي', body: 'حط صباعك على حساس البصمة.', icFinger: true, btns: [B('إلغاء', 'bs', () => this.setState({ sheet: null }))] };
     if (sh === 'supReview') return { title: 'هبعت البلاغ ده لفريق الدعم. موافق؟', body: 'هيتبعت: وصف المشكلة، وإصدار التطبيق ونوع الموبايل.', icHead: true, btns: [B('موافق، ابعت', 'bp', () => { this.setState({ sheet: 'supSent' }); this.vibrate('اهتزاز خفيف · اتبعت'); this.speak('اتبعت البلاغ لفريق الدعم.'); }), B('لا', 'bs', () => this.setState({ sheet: null }))] };
     if (sh === 'supSent') return { title: 'اتبعت البلاغ لفريق الدعم', body: '', icOk: true, btns: [B('تمام', 'bp', () => this.go('st', { supText: '', supRef: '' }))] };
-    if (sh === 'stOut') return { title: 'تسجيل الخروج؟', body: 'هتخرج من حسابك، وهتحتاج رمز الدخول تاني عشان ترجع.', icReset: true, btns: [B('لا، خليني', 'bp', () => this.setState({ sheet: null })), B('أيوه، اخرج', 'bd', () => { this.setState({ session: null, sheet: null }); this.go('B1', { fingerTries: 0 }); })] };
+    if (sh === 'stOut') return { title: 'تسجيل الخروج؟', body: 'هتخرج من حسابك، وهتحتاج ' + ((this.acc() || {}).auth === 'code' ? '' : (this.acc() || {}).auth === 'face' ? 'Face ID أو ' : 'البصمة أو ') + 'رمز الدخول عشان ترجع.', icReset: true, btns: [B('لا، خليني', 'bp', () => this.setState({ sheet: null })), B('أيوه، اخرج', 'bd', () => { this.setState({ session: null, sheet: null }); this.go('B1', { fingerTries: 0 }); })] };
     if (sh === 'stReset') return { title: 'متأكد؟', body: 'هيتمسح كل سجل معاملاتك التجريبي ويرجع الرصيد للبداية.', icReset: true, btns: [B('لا، سيبها', 'bp', () => this.setState({ sheet: null })), B('أيوه، ابدأ من الأول', 'bd', () => this.demoReset())] };
     return null;
   }
@@ -3355,6 +3358,8 @@ class Component extends DCLogic {
   }
   billCancel() { this.vibrate('اهتزاز · اتلغى'); this.go('blDone', { blRes: 'cancel' }); }
   // history
+  // opening the month summary also says it
+  hsSumFlip() { const on = !this.state.hsSum; this.setState(on ? { hsSum: true, hsQ: '' } : { hsSum: false }); this.speak(on ? this.msg3() : 'الملخص اتقفل.'); }
   startHistory() { this.go('hs', { hsQ: '', hsF: 'all', hsSum: false }); }
   hsItems() {
     const st = this.state, q = this.norm(st.hsQ || ''), f = st.hsF || 'all';
@@ -3470,7 +3475,7 @@ class Component extends DCLogic {
       if (/مسح/.test(n)) return this.setState({ hsQ: '', hsF: 'all' });
       if (/تم بنجاح|نجحت/.test(n)) return this.setState({ hsF: 'done' });
       if (/لم يتم|فشلت/.test(n)) return this.setState({ hsF: 'failed' });
-      if (/ملخص/.test(n)) return this.setState({ hsSum: !st.hsSum });
+      if (/ملخص/.test(n)) return this.hsSumFlip();
       const q = String(text).replace(/^(وريني|دور علي|دور على|ابحث عن)\s*/, '').trim(); this.setState({ hsQ: q }); return this.later(30, () => this.speak(this.msg3()));
     }
     if (sc === 'hsTx' && /اقرا/.test(n)) return this.speak(this.msg3());
@@ -3600,7 +3605,7 @@ class Component extends DCLogic {
         if (st.hsQ || st.hsF !== 'all') { b.note = 'بقى فيه ' + it.length + ' عمليات'; b.noteLink = 'مسح الكل'; b.noteGo = () => this.setState({ hsQ: '', hsF: 'all' }); }
         b.readBtn = 'اسمع العمليات واحدة واحدة'; b.readAll = () => this.hsReadAll();
         if (!st.hsQ && st.hsF === 'all') {
-          b.summary = true; b.sumOpen = !!st.hsSum; b.sumBtn = st.hsSum ? 'إخفاء' : 'أظهر'; b.toggleSum = () => this.setState({ hsSum: !st.hsSum });
+          b.summary = true; b.sumOpen = !!st.hsSum; b.sumBtn = st.hsSum ? 'إخفاء' : 'أظهر'; b.sumAria = (st.hsSum ? 'إخفاء' : 'أظهر') + ' ملخص الشهر'; b.toggleSum = () => this.hsSumFlip();
           const out = all.filter(h => h.status === 'done' && h.type !== 'in'), tr = out.filter(h => h.type === 'out').reduce((t, h) => t + h.amount, 0), bl = out.filter(h => h.type === 'bill').reduce((t, h) => t + h.amount, 0), inc = all.filter(h => h.status === 'done' && h.type === 'in').reduce((t, h) => t + h.amount, 0), sp = tr + bl || 1;
           b.spent = this.num(tr + bl); b.income = this.num(inc); b.sumBars = [{ label: 'التحويلات', pct: Math.round(tr * 100 / sp), amt: this.num(tr), c: '#1B475D' }, { label: 'الفواتير', pct: Math.round(bl * 100 / sp), amt: this.num(bl), c: '#3F8F5B' }];
         }
