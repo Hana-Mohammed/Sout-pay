@@ -441,7 +441,7 @@ body.compact.panel #app aside{display:flex!important}
 <sc-if value="{{a.hasBack}}" hint-placeholder-val="{{true}}">
 <button class="cb" onClick="{{a.back}}" aria-label="رجوع"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#1B475D" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"></path></svg></button>
 </sc-if>
-<h1 style="flex: 1; min-width: 0; margin: 0; display: flex; align-items: center; gap: 8px; font-size: {{a.titleSize}}px; line-height: 48px; font-weight: 700; color: #1B475D; white-space: nowrap">
+<h1 style="flex: 1; min-width: 0; margin: 0; display: flex; align-items: center; gap: 8px; min-height: 48px; font-size: {{a.titleSize}}px; line-height: {{a.titleLH}}; font-weight: 700; color: #1B475D; white-space: {{a.titleWS}}">
 <span>{{a.title}}</span>
 <sc-if value="{{a.homeIcon}}" hint-placeholder-val="{{false}}"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#1B475D" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8"></path><path d="M3 10a2 2 0 0 1 .709-1.528l7-5.999a2 2 0 0 1 2.582 0l7 5.999A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path></svg></sc-if>
 </h1>
@@ -523,7 +523,7 @@ body.compact.panel #app aside{display:flex!important}
 
 <sc-if value="{{b3.search}}" hint-placeholder-val="{{false}}">
 <div style="margin-top: 12px; display: flex; gap: 8px">
-<label style="flex: 1; height: 48px; border-radius: 14px; background: #fff; border: 1.5px solid #C9D2D8; display: flex; align-items: center; gap: 8px; padding: 0 14px">
+<label style="flex: 1; min-width: 0; height: 48px; border-radius: 14px; background: #fff; border: 1.5px solid #C9D2D8; display: flex; align-items: center; gap: 8px; padding: 0 14px">
 <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#1B475D" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path></svg>
 <input aria-label="{{b3.searchPh}}" value="{{b3.q}}" onChange="{{b3.onQ}}" placeholder="{{b3.searchPh}}" style="flex: 1; min-width: 0; border: 0; outline: none; background: transparent; font-size: 14px; font-weight: 500; color: #1B475D"></input>
 <sc-if value="{{b3.hasQ}}" hint-placeholder-val="{{false}}"><button onClick="{{b3.clearQ}}" aria-label="مسح البحث" style="width: 48px; height: 48px; border: 0; background: transparent; display: flex; align-items: center; justify-content: center"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#1B475D" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"></path></svg></button></sc-if>
@@ -908,7 +908,7 @@ body.compact.panel #app aside{display:flex!important}
 </sc-for>
 <sc-for list="{{a.vmatches}}" as="r" hint-placeholder-count="0">
 <button class="cd" onClick="{{r.pick}}" style="border: 0; min-height: 60px; padding: 10px 14px; display: flex; align-items: center; gap: 12px; text-align: right">
-<span style="flex: none; width: 36px; height: 36px; border-radius: 50%; background: #2C4758; border: 2px solid #F2CF6E; display: flex; align-items: center; justify-content: center; font-size: 14px; font-weight: 700; color: #fff">{{r.ini}}</span>
+<span style="flex: none; width: 46px; height: 46px; border-radius: 50%; background: #2C4758; border: 2px solid #F2CF6E; display: flex; align-items: center; justify-content: center; font-size: 14px; font-weight: 700; color: #fff; white-space: nowrap">{{r.ini}}</span>
 <span style="flex: 1; display: flex; flex-direction: column; gap: 2px"><span style="font-size: 14px; font-weight: 700; color: #1B475D">{{r.name}}</span><span style="font-size: 14px; color: #56626B">{{r.sub}}</span></span>
 <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#1B475D" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"></path></svg>
 </button>
@@ -2609,7 +2609,7 @@ class Component extends DCLogic {
     const ok = st.trRes === 'ok';
     const vchips = st.vstep === 'amt' ? ['500', '100 جنيه', '25,000', 'إلغاء'] : P.slice(0, 2).map(x => x.short || x.nick).concat(P.length ? ['محمد', 'حد مش موجود', 'إلغاء'] : ['إلغاء']);
     return {
-      hasBack: sc !== 'trBusy' && sc !== 'blBusy', back: () => this.appBack(), title: v3.on ? v3.title : (titles[sc] || ''), titleSize: v3.on ? v3.titleSize : isBal ? 19 : 18, homeIcon: false,
+      hasBack: sc !== 'trBusy' && sc !== 'blBusy', back: () => this.appBack(), title: v3.on ? v3.title : (titles[sc] || ''), titleSize: v3.on ? v3.titleSize : isBal ? 19 : 18, titleLH: sc === 'stArt' ? '24px' : '48px', titleWS: sc === 'stArt' ? 'normal' : 'nowrap', homeIcon: false,
       tHead: v3.on ? v3.tHead : isTr, bHead: isBal, stopVoice: () => { this.hush(); this.vibrate('اهتزاز · الصوت وقف'); }, replay: () => this.enterApp(),
       padB: padB, progress: isTr && sc !== 'trTx' && !(sc === 'trFace' && st.faceFor === 'pin'), steps: steps,
       isDetails: sc === 'tr', cardPadB: 14, recent: recent, openList: () => this.go('trList'),
@@ -3213,6 +3213,7 @@ class Component extends DCLogic {
       return done();
     }
     if (sc === 'blDone' && ['failed', 'pending', 'review', 'offline'].indexOf(st.blRes) >= 0) {
+      o.title = 'نتيجة الدفع';
       const bi = this.billInfo(), k = st.blRes;
       b.big = true; b.bigLabel = bi.bill; b.bigAmt = this.num(bi.amount); setPill(k === 'failed' ? 'failed' : k); b.rowsOn = false;
       if (k === 'failed') { msgBox('دفع الفاتورة ما تمش. مفيش أي مبلغ اتخصم من رصيدك.', 'bad'); b.timeline = true; b.tl = [tl('الطلب اتعمل', 'ok'), tl('الطلب اتبعت', 'ok'), tl('لم يتم', 'bad')]; o.actions = [A('محاولة دفع جديدة', 'bp', () => this.go('blLoad')), A('العودة للرئيسية', 'bs', () => this.go('home'))]; }
